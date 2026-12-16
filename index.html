@@ -62,7 +62,7 @@
           </div>
         </div>
 
-        <button class="menu-trigger" data-action="open-window" data-target="win-about">About Us</button>
+        <button class="menu-trigger" data-action="open-tab" data-tab="about">About Us</button>
         <button class="menu-trigger" data-action="open-vip">VIP_Access!</button>
       </nav>
     </div>
@@ -171,8 +171,18 @@
         </div>
       </div>
 
-      <!-- Brutalist Toolbar inside Main Window -->
-      <div class="window-toolbar">
+      <!-- Primary OS Window Tabs (Shop vs About Us) -->
+      <div class="main-nav-tabs" role="tablist" aria-label="Main Storefront Sections">
+        <button class="main-tab-btn is-active" data-main-tab="shop" role="tab" aria-selected="true">
+          &#9635; SHOP // DROP_04
+        </button>
+        <button class="main-tab-btn" data-main-tab="about" role="tab" aria-selected="false">
+          &#9733; ABOUT_US // OUR HISTORY
+        </button>
+      </div>
+
+      <!-- Brutalist Toolbar inside Main Window (Shop Filters) -->
+      <div class="window-toolbar" id="shopToolbar">
         <div class="search-wrap">
           <span class="search-icon" aria-hidden="true">&#9906;</span>
           <input type="text" id="shopSearch" class="retro-search" placeholder="Search WEEZY drop_04 (hoodie, cargo, tee, jacket...)" />
@@ -244,8 +254,8 @@
             <button class="app-shortcut-btn" data-open="win-size">
               <span class="app-dot dot-cream"></span> SIZE_GUIDE.TXT
             </button>
-            <button class="app-shortcut-btn" data-open="win-about">
-              <span class="app-dot dot-purple"></span> ABOUT_US.TXT
+            <button class="app-shortcut-btn" data-action="open-tab" data-tab="about">
+              <span class="app-dot dot-purple"></span> ABOUT_US.TAB
             </button>
             <button class="app-shortcut-btn" data-open="win-cart">
               <span class="app-dot dot-green"></span> BAG.BIN (<span id="sidebarCartCount">0</span>)
@@ -264,96 +274,110 @@
         </aside>
 
         <div class="window-body shop-body">
-          <div class="shop-hero">
-            <div class="hero-copy">
-              <div class="hero-kicker">EST. 1999 // DIGITAL STREETWEAR ARCHIVE</div>
-              <h1 class="hero-display">WEEZY<br /><span>ACID PROTOCOL</span></h1>
-              <p class="hero-desc">
-                Heavyweight cyber-utilitarian garments engineered in electric violet &amp; toxic lime. Click any garment to spawn its draggable inspection mini-window.
-              </p>
-              <div class="hero-cta-row">
-                <button class="brutal-btn btn-dark" data-action="open-window" data-target="win-lookbook">
-                  <span>LAUNCH LOOKBOOK</span>
-                  <span class="btn-arrow">&rarr;</span>
-                </button>
-                <button class="brutal-btn btn-light" data-action="open-vip">JOIN VIP_LIST</button>
-              </div>
-            </div>
-
-            <div class="hero-stickers" aria-hidden="true">
-              <div class="starburst-badge">
-                <span>DROP<br />04</span>
-              </div>
-              <div class="black-sticker">
-                LESS<br />CLUTTER<br /><span class="acid-text">MORE</span><br />IMPACT
-              </div>
-            </div>
-          </div>
-
-          <!-- Product Grid -->
-          <div class="product-grid" id="productGrid">
-            <!-- Populated dynamically by app.js -->
-          </div>
-
-          <!-- About Us / Founders History Section -->
-          <section class="about-us-section" id="aboutUsSection" aria-labelledby="aboutUsHeading">
-            <div class="section-bar">
-              <span>ABOUT_US.LOG // THE THREE FOUNDERS</span>
-              <button class="tab-btn" data-action="open-window" data-target="win-about">POP OUT WINDOW &nearr;</button>
-            </div>
-
-            <div class="about-us-grid">
-              <div class="about-story-col">
-                <div class="hero-kicker">ORIGIN ARCHIVE // BUILT BY 3 FRIENDS</div>
-                <h2 class="about-section-title" id="aboutUsHeading">THREE FRIENDS.<br /><span>ONE LATE-NIGHT OBSESSION.</span></h2>
-                <p class="about-story-p">
-                  <strong>WEEZY</strong> didn&rsquo;t start in a corporate showroom&mdash;it started with me and my two closest friends trading thrift finds, obsessing over late-90s computer graphics, and sketching boxy hoodie silhouettes on graph paper at 2 AM.
+          <!-- TAB PANEL 1: SHOP -->
+          <div class="main-tab-panel" id="tab-shop">
+            <div class="shop-hero">
+              <div class="hero-copy">
+                <div class="hero-kicker">EST. 1999 // DIGITAL STREETWEAR ARCHIVE</div>
+                <h1 class="hero-display">WEEZY<br /><span>ACID PROTOCOL</span></h1>
+                <p class="hero-desc">
+                  Heavyweight cyber-utilitarian garments engineered in electric violet &amp; toxic lime. Click any garment to spawn its draggable inspection mini-window.
                 </p>
-                <p class="about-story-p">
-                  We were tired of generic streetwear that all looked the same, so we pooled our savings, tested heavyweight fabrics until we nailed the drape, and built a brand that feels like booting up a cursed Y2K desktop in electric purple and acid green. Every drop is still designed, packed, and quality-checked by the three of us.
-                </p>
-
-                <div class="founders-trio">
-                  <div class="founder-card">
-                    <div class="founder-badge">01 // CO-FOUNDER</div>
-                    <div class="founder-name">YOU</div>
-                    <div class="founder-role">Vision &amp; Creative Direction</div>
-                  </div>
-                  <div class="founder-card">
-                    <div class="founder-badge">02 // CO-FOUNDER</div>
-                    <div class="founder-name">FRIEND #1</div>
-                    <div class="founder-role">Cut, Sew &amp; Heavyweight Fabrics</div>
-                  </div>
-                  <div class="founder-card">
-                    <div class="founder-badge">03 // CO-FOUNDER</div>
-                    <div class="founder-name">FRIEND #2</div>
-                    <div class="founder-role">Graphics, Print &amp; WEEZY_OS</div>
-                  </div>
+                <div class="hero-cta-row">
+                  <button class="brutal-btn btn-dark" data-action="open-window" data-target="win-lookbook">
+                    <span>LAUNCH LOOKBOOK</span>
+                    <span class="btn-arrow">&rarr;</span>
+                  </button>
+                  <button class="brutal-btn btn-light" data-action="open-vip">JOIN VIP_LIST</button>
                 </div>
               </div>
 
-              <div class="about-timeline-col">
-                <div class="timeline-header">BOOT_HISTORY.SYS</div>
-                <ol class="retro-timeline">
-                  <li>
-                    <span class="tl-tag">PHASE_01</span>
-                    <strong>THE 2 AM IDEA</strong>
-                    <p>Me and my two friends started mocking up Y2K graphic tees and purple/green colorways between classes and late-night hangouts.</p>
-                  </li>
-                  <li>
-                    <span class="tl-tag">PHASE_02</span>
-                    <strong>FIRST SAMPLES &amp; GARAGE RUNS</strong>
-                    <p>Hand-pulled our first limited run of 50 tees and custom-dyed heavyweight hoodies—sold out to friends and local heads in 48 hours.</p>
-                  </li>
-                  <li>
-                    <span class="tl-tag">PHASE_03</span>
-                    <strong>WEEZY // DROP 04</strong>
-                    <p>Launched our interactive retro OS storefront with full cut-and-sew cargos, shell jackets, and worldwide shipping—still 100% independent.</p>
-                  </li>
-                </ol>
+              <div class="hero-stickers" aria-hidden="true">
+                <div class="starburst-badge">
+                  <span>DROP<br />04</span>
+                </div>
+                <div class="black-sticker">
+                  LESS<br />CLUTTER<br /><span class="acid-text">MORE</span><br />IMPACT
+                </div>
               </div>
             </div>
-          </section>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+              <!-- Populated dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- TAB PANEL 2: ABOUT US -->
+          <div class="main-tab-panel" id="tab-about" hidden>
+            <section class="about-us-section" id="aboutUsSection" aria-labelledby="aboutUsHeading" style="margin-top: 0;">
+              <div class="section-bar">
+                <span>ABOUT_US.LOG // THE THREE FOUNDERS</span>
+                <button class="tab-btn" data-action="open-window" data-target="win-about">POP OUT MINI-WINDOW &nearr;</button>
+              </div>
+
+              <div class="about-us-grid">
+                <div class="about-story-col">
+                  <div class="hero-kicker">ORIGIN ARCHIVE // BUILT BY 3 FRIENDS</div>
+                  <h2 class="about-section-title" id="aboutUsHeading">THREE FRIENDS.<br /><span>ONE LATE-NIGHT OBSESSION.</span></h2>
+                  <p class="about-story-p">
+                    <strong>WEEZY</strong> didn&rsquo;t start in a corporate showroom&mdash;it started with me and my two closest friends trading thrift finds, obsessing over late-90s computer graphics, and sketching boxy hoodie silhouettes on graph paper at 2 AM.
+                  </p>
+                  <p class="about-story-p">
+                    We were tired of generic streetwear that all looked the same, so we pooled our savings, tested heavyweight fabrics until we nailed the drape, and built a brand that feels like booting up a cursed Y2K desktop in electric purple and acid green. Every drop is still designed, packed, and quality-checked by the three of us.
+                  </p>
+
+                  <div class="founders-trio">
+                    <div class="founder-card">
+                      <div class="founder-badge">01 // CO-FOUNDER</div>
+                      <div class="founder-name">YOU</div>
+                      <div class="founder-role">Vision &amp; Creative Direction</div>
+                    </div>
+                    <div class="founder-card">
+                      <div class="founder-badge">02 // CO-FOUNDER</div>
+                      <div class="founder-name">FRIEND #1</div>
+                      <div class="founder-role">Cut, Sew &amp; Heavyweight Fabrics</div>
+                    </div>
+                    <div class="founder-card">
+                      <div class="founder-badge">03 // CO-FOUNDER</div>
+                      <div class="founder-name">FRIEND #2</div>
+                      <div class="founder-role">Graphics, Print &amp; WEEZY_OS</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="about-timeline-col">
+                  <div class="timeline-header">BOOT_HISTORY.SYS</div>
+                  <ol class="retro-timeline">
+                    <li>
+                      <span class="tl-tag">PHASE_01</span>
+                      <strong>THE 2 AM IDEA</strong>
+                      <p>Me and my two friends started mocking up Y2K graphic tees and purple/green colorways between classes and late-night hangouts.</p>
+                    </li>
+                    <li>
+                      <span class="tl-tag">PHASE_02</span>
+                      <strong>FIRST SAMPLES &amp; GARAGE RUNS</strong>
+                      <p>Hand-pulled our first limited run of 50 tees and custom-dyed heavyweight hoodies—sold out to friends and local heads in 48 hours.</p>
+                    </li>
+                    <li>
+                      <span class="tl-tag">PHASE_03</span>
+                      <strong>WEEZY // DROP 04</strong>
+                      <p>Launched our interactive retro OS storefront with full cut-and-sew cargos, shell jackets, and worldwide shipping—still 100% independent.</p>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </section>
+
+            <div class="about-cta-strip">
+              <button class="brutal-btn btn-dark" data-action="open-tab" data-tab="shop">
+                <span>&larr; BACK TO DROP_04 SHOP</span>
+              </button>
+              <button class="brutal-btn btn-acid" data-action="open-window" data-target="win-chat">
+                <span>SAY HI IN #DROP-04 CHAT</span>
+              </button>
+            </div>
+          </div>
 
           <!-- Brutalist Footer Bar inside Shop -->
           <div class="shop-footer-strip">

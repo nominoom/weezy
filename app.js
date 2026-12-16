@@ -477,6 +477,32 @@ function renderCart() {
    EVENT DELEGATION & INITIALIZATION
    ========================================================================== */
 
+function switchMainTab(tabName) {
+  openWindow('win-shop');
+  document.querySelectorAll('.main-tab-btn').forEach(btn => {
+    const active = btn.dataset.mainTab === tabName;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  const shopPanel = document.getElementById('tab-shop');
+  const aboutPanel = document.getElementById('tab-about');
+  const toolbar = document.getElementById('shopToolbar');
+  const activeTitle = document.getElementById('activeWindowTitle');
+
+  if (shopPanel) shopPanel.hidden = tabName !== 'shop';
+  if (aboutPanel) aboutPanel.hidden = tabName !== 'about';
+  if (toolbar) toolbar.hidden = tabName !== 'shop';
+
+  if (activeTitle) {
+    activeTitle.textContent =
+      tabName === 'about'
+        ? '/weezy/history — ABOUT_US.TAB'
+        : '/weezy/drop_04 — WEEZY_SHOP.EXE';
+  }
+  playBeep(tabName === 'about' ? 800 : 700, 0.04);
+}
+
 function closeAllDropdowns() {
   document.querySelectorAll('.retro-dropdown').forEach(d => (d.hidden = true));
   document.querySelectorAll('.menu-trigger').forEach(b => b.classList.remove('is-open'));
@@ -606,18 +632,27 @@ function init() {
       return;
     }
 
+    // 9.5 Main window tabs (Shop / About Us)
+    const mainTabBtn = e.target.closest('[data-main-tab]');
+    if (mainTabBtn) {
+      switchMainTab(mainTabBtn.dataset.mainTab);
+      return;
+    }
+
     // 10. Generic menu & CTA data-actions
     const actionEl = e.target.closest('[data-action]');
     if (actionEl) {
       const action = actionEl.dataset.action;
       closeAllDropdowns();
 
-      if (action === 'open-window') {
+      if (action === 'open-tab') {
+        switchMainTab(actionEl.dataset.tab);
+      } else if (action === 'open-window') {
         openWindow(actionEl.dataset.target);
       } else if (action === 'open-product') {
         openProductPopup(actionEl.dataset.id);
       } else if (action === 'filter-cat') {
-        openWindow('win-shop');
+        switchMainTab('shop');
         state.category = actionEl.dataset.cat;
         document.querySelectorAll('.filter-tabs .tab-btn').forEach(b => {
           b.classList.toggle('is-active', b.dataset.cat === state.category);

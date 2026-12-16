@@ -734,6 +734,53 @@ body.theme-purple-grid {
   color: var(--acid-green);
 }
 
+/* Primary Storefront OS Folder Tabs (Shop vs About Us) */
+.main-nav-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 8px 12px 0;
+  background: var(--purple-soft);
+  border-bottom: var(--border-w) solid var(--ink);
+  flex-shrink: 0;
+}
+
+.main-tab-btn {
+  background: var(--cream-dark);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-bottom: none;
+  padding: 7px 14px;
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  position: relative;
+  top: 2.5px;
+}
+
+.main-tab-btn:hover {
+  background: var(--acid-bright);
+}
+
+.main-tab-btn.is-active {
+  background: var(--acid-green);
+  color: var(--ink);
+  padding-top: 9px;
+  box-shadow: 3px -2px 0 var(--ink);
+  z-index: 2;
+}
+
+.main-tab-panel[hidden],
+.window-toolbar[hidden] {
+  display: none;
+}
+
+.about-cta-strip {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 /* Window Toolbar */
 .window-toolbar {
   display: flex;
