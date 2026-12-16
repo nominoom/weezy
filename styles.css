@@ -28,11 +28,14 @@
   --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M8 2h3v8h2V7h3v3h2V9h3v9l-3 4H8l-4-6 2-2 2 2V2z' fill='%23F5F2E8' stroke='%23110B1A' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") 8 2, pointer;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   margin: 0;
   padding: 0;
   width: 100%;
@@ -44,7 +47,11 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-button, a, input, [data-open], .product-card {
+button,
+a,
+input,
+[data-open],
+.product-card {
   cursor: var(--cursor-pointer);
 }
 
@@ -90,13 +97,11 @@ body.theme-purple-grid {
   inset: 0;
   pointer-events: none;
   z-index: 9999;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(17, 11, 26, 0.045) 0px,
-    rgba(17, 11, 26, 0.045) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+  background: repeating-linear-gradient(to bottom,
+      rgba(17, 11, 26, 0.045) 0px,
+      rgba(17, 11, 26, 0.045) 1px,
+      transparent 1px,
+      transparent 3px);
   opacity: 0.55;
   transition: opacity 0.2s ease;
 }
@@ -127,7 +132,8 @@ body.theme-purple-grid {
   user-select: none;
 }
 
-.menubar-left, .menubar-right {
+.menubar-left,
+.menubar-right {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -358,9 +364,17 @@ body.theme-purple-grid {
   transition: width 0.35s ease;
 }
 
-.meter-green { background: var(--acid-green); }
-.meter-purple { background: var(--purple-bright); }
-.meter-lime { background: #4ade80; }
+.meter-green {
+  background: var(--acid-green);
+}
+
+.meter-purple {
+  background: var(--purple-bright);
+}
+
+.meter-lime {
+  background: #4ade80;
+}
 
 .widget-player {
   display: flex;
@@ -482,9 +496,17 @@ body.theme-purple-grid {
   transition: transform 0.12s ease;
 }
 
-.icon-purple { background: var(--purple-soft); }
-.icon-green { background: var(--acid-bright); }
-.icon-cream { background: var(--cream); }
+.icon-purple {
+  background: var(--purple-soft);
+}
+
+.icon-green {
+  background: var(--acid-bright);
+}
+
+.icon-cream {
+  background: var(--cream);
+}
 
 .desktop-icon:hover .icon-box {
   transform: translate(-2px, -2px);
@@ -628,6 +650,7 @@ body.theme-purple-grid {
     opacity: 0;
     transform: scale(0.95) translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -701,9 +724,17 @@ body.theme-purple-grid {
   border: 2px solid var(--ink);
 }
 
-.dot-purple { background: var(--purple-main); }
-.dot-green { background: var(--acid-green); }
-.dot-cream { background: var(--cream-dark); }
+.dot-purple {
+  background: var(--purple-main);
+}
+
+.dot-green {
+  background: var(--acid-green);
+}
+
+.dot-cream {
+  background: var(--cream-dark);
+}
 
 .window-controls {
   display: flex;
@@ -821,7 +852,8 @@ body.theme-purple-grid {
   color: var(--ink);
 }
 
-.filter-tabs, .dither-toggle-wrap {
+.filter-tabs,
+.dither-toggle-wrap {
   display: flex;
   gap: 4px;
 }
@@ -1019,11 +1051,9 @@ body.theme-purple-grid {
   font-size: 14px;
   line-height: 1;
   transform: rotate(-10deg);
-  clip-path: polygon(
-    50% 0%, 61% 14%, 79% 6%, 78% 25%, 97% 28%, 85% 43%, 100% 57%,
-    83% 65%, 88% 83%, 70% 81%, 64% 99%, 50% 87%, 36% 99%, 30% 81%,
-    12% 83%, 17% 65%, 0% 57%, 15% 43%, 3% 28%, 22% 25%, 21% 6%, 39% 14%
-  );
+  clip-path: polygon(50% 0%, 61% 14%, 79% 6%, 78% 25%, 97% 28%, 85% 43%, 100% 57%,
+      83% 65%, 88% 83%, 70% 81%, 64% 99%, 50% 87%, 36% 99%, 30% 81%,
+      12% 83%, 17% 65%, 0% 57%, 15% 43%, 3% 28%, 22% 25%, 21% 6%, 39% 14%);
   filter: drop-shadow(3px 3px 0 var(--ink));
 }
 
@@ -1300,15 +1330,13 @@ body.theme-purple-grid {
 .barcode-lines {
   width: 170px;
   height: 30px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--ink) 0px, var(--ink) 2px,
-    transparent 2px, transparent 4px,
-    var(--ink) 4px, var(--ink) 7px,
-    transparent 7px, transparent 9px,
-    var(--ink) 9px, var(--ink) 10px,
-    transparent 10px, transparent 13px
-  );
+  background: repeating-linear-gradient(90deg,
+      var(--ink) 0px, var(--ink) 2px,
+      transparent 2px, transparent 4px,
+      var(--ink) 4px, var(--ink) 7px,
+      transparent 7px, transparent 9px,
+      var(--ink) 9px, var(--ink) 10px,
+      transparent 10px, transparent 13px);
 }
 
 .barcode-caption {
@@ -1593,7 +1621,8 @@ body.theme-purple-grid {
   border: 2px solid var(--ink);
 }
 
-.retro-table th, .retro-table td {
+.retro-table th,
+.retro-table td {
   border: 2px solid var(--ink);
   padding: 7px 8px;
   text-align: center;
@@ -1819,6 +1848,7 @@ body.theme-purple-grid {
    ========================================================================== */
 
 @media (max-width: 960px) {
+
   .desktop-widget,
   .desktop-ticker-card,
   .shop-os-sidebar {

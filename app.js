@@ -494,6 +494,9 @@ function switchMainTab(tabName) {
   if (aboutPanel) aboutPanel.hidden = tabName !== 'about';
   if (toolbar) toolbar.hidden = tabName !== 'shop';
 
+  const shopBody = document.querySelector('#win-shop .shop-body');
+  if (shopBody) shopBody.scrollTop = 0;
+
   if (activeTitle) {
     activeTitle.textContent =
       tabName === 'about'
