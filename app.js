@@ -50,9 +50,9 @@ const PRODUCTS = [
 ];
 
 const TRACKS = [
-  { title: 'ACID_DREAM_99.MP3', notes: [220, 277.18, 329.63, 440, 329.63, 277.18] },
+  { title: 'WEEZY_ACID_99.MP3', notes: [220, 277.18, 329.63, 440, 329.63, 277.18] },
   { title: 'CYBER_PLUM_FM.WAV', notes: [196, 246.94, 293.66, 392, 293.66, 246.94] },
-  { title: 'VEXEL_BOOT_00.MID', notes: [261.63, 329.63, 392, 523.25, 392, 329.63] }
+  { title: 'WEEZY_BOOT_00.MID', notes: [261.63, 329.63, 392, 523.25, 392, 329.63] }
 ];
 
 const state = {
@@ -166,7 +166,7 @@ function focusWindow(win) {
   document.querySelectorAll('.os-window').forEach(w => w.classList.remove('active-window'));
   win.classList.add('active-window');
 
-  const titlebarText = win.dataset.title || win.querySelector('.window-title')?.textContent || 'VEXEL_99';
+  const titlebarText = win.dataset.title || win.querySelector('.window-title')?.textContent || 'WEEZY';
   const activeEl = document.getElementById('activeWindowTitle');
   if (activeEl) activeEl.textContent = titlebarText;
 
@@ -205,7 +205,7 @@ function makeDraggable(win) {
 
   bar.addEventListener('mousedown', (e) => {
     if (e.target.closest('.window-controls')) return;
-    if (win.classList.contains('is-maximized')) return;
+    if (win.classList.contains('is-maximized') || win.classList.contains('main-fullscreen-window')) return;
     dragging = true;
     focusWindow(win);
     startX = e.clientX;
@@ -314,7 +314,7 @@ function openProductPopup(productId) {
   win.className = 'os-window';
   win.id = `win-prod-${product.id}`;
   win.dataset.dynamic = 'true';
-  win.dataset.title = `/vexel_99/drop_04 — ${product.file}`;
+  win.dataset.title = `/weezy/drop_04 — ${product.file}`;
   win.style.top = `${topPos}px`;
   win.style.left = `${Math.max(20, leftPos)}px`;
   win.style.width = '510px';
@@ -367,7 +367,7 @@ function spawnSystemPopup({ title = 'SYSTEM', message, primaryLabel = 'YES', sec
   win.className = 'os-window system-alert-window';
   win.id = id;
   win.dataset.dynamic = 'true';
-  win.dataset.title = `/vexel_99/sys — ${title}`;
+  win.dataset.title = `/weezy/sys — ${title}`;
   win.style.top = `${155 + (state.popupOffset % 70)}px`;
   win.style.left = `${Math.max(24, Math.floor(window.innerWidth / 2 - 205))}px`;
   win.style.width = '410px';
@@ -442,9 +442,11 @@ function renderCart() {
   const totalEl = document.getElementById('cartTotal');
   const navCount = document.getElementById('menubarCartCount');
   const deskCount = document.getElementById('desktopCartCount');
+  const sideCount = document.getElementById('sidebarCartCount');
 
   if (navCount) navCount.textContent = state.cart.length;
   if (deskCount) deskCount.textContent = state.cart.length;
+  if (sideCount) sideCount.textContent = state.cart.length;
 
   const subtotal = state.cart.reduce((sum, item) => sum + item.price, 0);
   const shipping = subtotal === 0 || subtotal >= 150 ? 0 : 12;
@@ -512,8 +514,8 @@ function init() {
       closeAllDropdowns();
     }
 
-    // 2. Desktop icons
-    const deskIcon = e.target.closest('.desktop-icon[data-open]');
+    // 2. Desktop icons & sidebar app shortcuts
+    const deskIcon = e.target.closest('[data-open]');
     if (deskIcon) {
       openWindow(deskIcon.dataset.open);
       return;
@@ -541,7 +543,11 @@ function init() {
     if (maxBtn) {
       const w = document.getElementById(maxBtn.dataset.maximize);
       if (w) {
-        w.classList.toggle('is-maximized');
+        if (w.id === 'win-shop') {
+          w.classList.toggle('main-fullscreen-window');
+        } else {
+          w.classList.toggle('is-maximized');
+        }
         focusWindow(w);
         playBeep(700, 0.04);
       }
@@ -629,9 +635,7 @@ function init() {
         const shop = document.getElementById('win-shop');
         if (shop) {
           shop.hidden = false;
-          shop.classList.remove('is-maximized');
-          shop.style.top = '46px';
-          shop.style.left = '250px';
+          shop.classList.add('main-fullscreen-window');
           focusWindow(shop);
         }
         playBeep(700, 0.04);
@@ -646,8 +650,8 @@ function init() {
             spawnSystemPopup({
               title: 'SYSTEM // CONFIRMED',
               message: email
-                ? `REGISTERED ${email.toUpperCase()} TO VEXEL_99 VIP TERMINAL. CODE: ACID99`
-                : 'VIP GUEST PASS ACTIVATED. USE CODE ACID99 AT CHECKOUT.',
+                ? `REGISTERED ${email.toUpperCase()} TO WEEZY VIP TERMINAL. CODE: WEEZY99`
+                : 'VIP GUEST PASS ACTIVATED. USE CODE WEEZY99 AT CHECKOUT.',
               primaryLabel: 'COOL!',
               secondaryLabel: null
             });
@@ -716,10 +720,10 @@ function init() {
       });
       return;
     }
-    const orderId = `VX99-${Math.floor(1000 + Math.random() * 9000)}`;
+    const orderId = `WZ99-${Math.floor(1000 + Math.random() * 9000)}`;
     spawnSystemPopup({
       title: 'SYSTEM // ORDER_TRANSMITTED',
-      message: `ORDER #${orderId} LOCKED IN! THANK YOU FOR SUPPORTING VEXEL_99 DIGITAL APPAREL.`,
+      message: `ORDER #${orderId} LOCKED IN! THANK YOU FOR SUPPORTING WEEZY DIGITAL APPAREL.`,
       primaryLabel: 'AWESOME',
       secondaryLabel: null,
       onPrimary: () => {
