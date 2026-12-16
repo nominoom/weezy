@@ -1,0 +1,1576 @@
+/* ==========================================================================
+   VEXEL_99 // Y2K BRUTALIST OS STREETWEAR THEME (PURPLE & ACID GREEN)
+   ========================================================================== */
+
+:root {
+  --ink: #110b1a;
+  --cream: #f5f2e8;
+  --cream-dark: #e6e1d3;
+  --purple-deep: #3b0764;
+  --purple-main: #6d28d9;
+  --purple-bright: #8b5cf6;
+  --purple-soft: #ddd6fe;
+  --acid-green: #a3e635;
+  --acid-bright: #bef264;
+  --slime-green: #65c95e;
+  --slime-dark: #15803d;
+  --border-w: 2.5px;
+  --shadow-hard: 6px 6px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+
+  --font-display: 'Archivo Black', Impact, sans-serif;
+  --font-pixel: 'Silkscreen', 'VT323', monospace;
+  --font-retro: 'VT323', monospace;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Custom Y2K Pixel Cursors */
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath d='M2 2v16l4-4 3 6 2.5-1.2-3-5.8h5.5L2 2z' fill='%23A3E635' stroke='%23110B1A' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") 2 2, default;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M8 2h3v8h2V7h3v3h2V9h3v9l-3 4H8l-4-6 2-2 2 2V2z' fill='%23F5F2E8' stroke='%23110B1A' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") 8 2, pointer;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  cursor: var(--cursor-arrow);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, a, input, [data-open], .product-card {
+  cursor: var(--cursor-pointer);
+}
+
+input[type="text"] {
+  cursor: text;
+}
+
+/* ==========================================================================
+   WALLPAPER THEMES (PURPLE & GREEN RETRO DESKTOPS)
+   ========================================================================== */
+
+body.theme-acid-wave {
+  background-color: #4c1d95;
+  background-image:
+    radial-gradient(ellipse 95% 55% at 15% 20%, rgba(163, 230, 53, 0.92) 0%, rgba(163, 230, 53, 0.92) 44%, transparent 44.3%),
+    radial-gradient(ellipse 100% 60% at 88% 85%, rgba(139, 92, 246, 0.95) 0%, rgba(139, 92, 246, 0.95) 48%, transparent 48.3%),
+    radial-gradient(ellipse 70% 45% at 72% 18%, rgba(190, 242, 100, 0.78) 0%, rgba(190, 242, 100, 0.78) 42%, transparent 42.3%),
+    linear-gradient(rgba(17, 11, 26, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 11, 26, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+body.theme-slime-os {
+  background-color: #6bc963;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(109, 40, 217, 0.35), transparent 50%),
+    linear-gradient(rgba(17, 11, 26, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 11, 26, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+body.theme-purple-grid {
+  background-color: #2e1065;
+  background-image:
+    linear-gradient(rgba(163, 230, 53, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(163, 230, 53, 0.16) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle CRT Scanlines */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(17, 11, 26, 0.045) 0px,
+    rgba(17, 11, 26, 0.045) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.crt-overlay.is-off {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   TOP OS MENU BAR
+   ========================================================================== */
+
+.os-menubar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: var(--cream);
+  border-bottom: var(--border-w) solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  z-index: 5000;
+  font-size: 12px;
+  font-weight: 700;
+  user-select: none;
+}
+
+.menubar-left, .menubar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--purple-main);
+  color: var(--acid-green);
+  border: 2px solid var(--ink);
+  padding: 2px 8px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.brand-pixel-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  background: var(--acid-green);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.menubar-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 6px;
+}
+
+.menu-item-wrap {
+  position: relative;
+}
+
+.menu-trigger {
+  background: transparent;
+  border: 2px solid transparent;
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.menu-trigger:hover,
+.menu-trigger.is-open {
+  background: var(--ink);
+  color: var(--acid-green);
+}
+
+/* Retro Brutalist Dropdown Menu */
+.retro-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 195px;
+  background: var(--cream);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  z-index: 6000;
+  display: flex;
+  flex-direction: column;
+}
+
+.retro-dropdown[hidden] {
+  display: none;
+}
+
+.dropdown-header {
+  background: var(--ink);
+  color: var(--acid-green);
+  padding: 6px 10px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.dropdown-opt {
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dropdown-opt:hover {
+  background: var(--purple-main);
+  color: var(--acid-green);
+}
+
+.dropdown-divider {
+  height: 2px;
+  background: var(--ink);
+  margin: 2px 0;
+}
+
+.menubar-center {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: var(--purple-deep);
+  background: var(--purple-soft);
+  border: 2px solid var(--ink);
+  padding: 3px 10px;
+  max-width: 38vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menubar-pill {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  padding: 3px 8px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.menubar-pill:hover {
+  background: var(--acid-green);
+}
+
+.cart-pill {
+  background: var(--acid-green);
+  color: var(--ink);
+}
+
+.cart-pill:hover {
+  background: var(--purple-main);
+  color: var(--acid-green);
+}
+
+.menubar-clock {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding-left: 6px;
+}
+
+/* ==========================================================================
+   DESKTOP CANVAS, LEFT WIDGET, & DESKTOP ICONS
+   ========================================================================== */
+
+.os-desktop {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 36px);
+  margin-top: 36px;
+  overflow: hidden;
+}
+
+/* Left Floating System + Music Widget */
+.desktop-widget {
+  position: absolute;
+  top: 22px;
+  left: 20px;
+  width: 208px;
+  background: var(--cream);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 6px;
+  box-shadow: var(--shadow-hard);
+  padding: 14px 12px;
+  z-index: 5;
+  text-align: center;
+  user-select: none;
+}
+
+.widget-monitor-icon {
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+
+.widget-clock {
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.widget-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--purple-main);
+  margin: 3px 0 12px;
+}
+
+.widget-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.meter-row {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.meter-track {
+  height: 12px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-right: 2px solid var(--ink);
+  transition: width 0.35s ease;
+}
+
+.meter-green { background: var(--acid-green); }
+.meter-purple { background: var(--purple-bright); }
+.meter-lime { background: #4ade80; }
+
+.widget-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream-dark);
+  border: 2px solid var(--ink);
+  padding: 7px;
+  text-align: left;
+}
+
+.player-art {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  background: var(--purple-deep);
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.vinyl-pixel {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--acid-green);
+}
+
+.player-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.player-track {
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 5px;
+}
+
+.player-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.mini-ctrl {
+  flex: 1;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 0;
+}
+
+.mini-ctrl:hover,
+.mini-ctrl.is-playing {
+  background: var(--acid-green);
+}
+
+/* Bottom-Left Ticker Card */
+.desktop-ticker-card {
+  position: absolute;
+  bottom: 54px;
+  left: 20px;
+  width: 208px;
+  background: var(--cream);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  padding: 9px 10px;
+  z-index: 5;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.ticker-label {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--acid-green);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 2px 5px;
+  margin-bottom: 5px;
+}
+
+/* Right-Side Desktop Icons */
+.desktop-icons {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 5;
+  user-select: none;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  width: 84px;
+}
+
+.icon-box {
+  width: 52px;
+  height: 52px;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  transition: transform 0.12s ease;
+}
+
+.icon-purple { background: var(--purple-soft); }
+.icon-green { background: var(--acid-bright); }
+.icon-cream { background: var(--cream); }
+
+.desktop-icon:hover .icon-box {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.desktop-icon:active .icon-box {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.icon-label {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  padding: 2px 5px;
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.icon-trash {
+  margin-top: auto;
+}
+
+/* ==========================================================================
+   RETRO OS MINI WINDOWS
+   ========================================================================== */
+
+.os-window {
+  position: absolute;
+  background: var(--cream);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 96px);
+  z-index: 20;
+  animation: winPop 0.16s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.os-window[hidden] {
+  display: none;
+}
+
+.os-window.is-maximized {
+  top: 12px !important;
+  left: 12px !important;
+  width: calc(100vw - 24px) !important;
+  height: calc(100vh - 94px) !important;
+  max-height: none;
+}
+
+@keyframes winPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.window-titlebar {
+  height: 34px;
+  border-bottom: var(--border-w) solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 10px;
+  user-select: none;
+  cursor: move;
+  flex-shrink: 0;
+}
+
+.titlebar-purple {
+  background: var(--purple-deep);
+  color: var(--acid-green);
+}
+
+.titlebar-green {
+  background: var(--acid-green);
+  color: var(--ink);
+}
+
+.titlebar-cream {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.titlebar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.win-dot-tag {
+  width: 10px;
+  height: 10px;
+  background: var(--acid-green);
+  border: 2px solid var(--ink);
+  flex-shrink: 0;
+}
+
+.window-title {
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title-center {
+  margin: 0 auto;
+}
+
+.titlebar-circles {
+  display: flex;
+  gap: 5px;
+}
+
+.dot-c {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+
+.dot-purple { background: var(--purple-main); }
+.dot-green { background: var(--acid-green); }
+.dot-cream { background: var(--cream-dark); }
+
+.window-controls {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.win-btn {
+  width: 22px;
+  height: 20px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.win-btn:hover {
+  background: var(--acid-green);
+}
+
+.win-close:hover {
+  background: var(--purple-main);
+  color: var(--acid-green);
+}
+
+/* Window Toolbar */
+.window-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--cream-dark);
+  border-bottom: var(--border-w) solid var(--ink);
+  flex-shrink: 0;
+}
+
+.search-wrap {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 2px solid var(--ink);
+  flex: 1;
+  min-width: 180px;
+}
+
+.search-icon {
+  padding: 4px 8px;
+  border-right: 2px solid var(--ink);
+  font-weight: 700;
+  background: var(--purple-soft);
+}
+
+.retro-search {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  width: 100%;
+  color: var(--ink);
+}
+
+.filter-tabs, .dither-toggle-wrap {
+  display: flex;
+  gap: 4px;
+}
+
+.tab-btn {
+  background: var(--cream);
+  border: 2px solid var(--ink);
+  padding: 4px 9px;
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--ink);
+}
+
+.tab-btn:hover {
+  background: var(--purple-soft);
+}
+
+.tab-btn.is-active {
+  background: var(--ink);
+  color: var(--acid-green);
+}
+
+/* Classic Retro Scrollbar */
+.window-body {
+  overflow-y: auto;
+  padding: 14px;
+  flex: 1;
+}
+
+.window-body::-webkit-scrollbar {
+  width: 16px;
+}
+
+.window-body::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(var(--cream-dark) 0% 25%, #fff 0% 50%) 50% / 6px 6px;
+  border-left: 2px solid var(--ink);
+}
+
+.window-body::-webkit-scrollbar-thumb {
+  background: var(--purple-main);
+  border: 2px solid var(--ink);
+}
+
+.window-body::-webkit-scrollbar-thumb:hover {
+  background: var(--acid-green);
+}
+
+.window-statusbar {
+  height: 24px;
+  background: var(--cream-dark);
+  border-top: var(--border-w) solid var(--ink);
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SHOP HERO, STICKERS & PRODUCT GRID
+   ========================================================================== */
+
+.shop-hero {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  background: var(--purple-soft);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.hero-kicker {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--purple-deep);
+  margin-bottom: 6px;
+}
+
+.hero-display {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 0.95;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero-display span {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--acid-green);
+  padding: 2px 8px;
+  font-size: 20px;
+  margin-top: 4px;
+}
+
+.hero-desc {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  max-width: 440px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Brutalist Buttons */
+.brutal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: var(--border-w) solid var(--ink);
+  padding: 9px 14px;
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--acid-green);
+}
+
+.btn-dark:hover {
+  background: var(--purple-deep);
+}
+
+.btn-light {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.btn-light:hover {
+  background: var(--acid-green);
+}
+
+.btn-acid {
+  background: var(--acid-green);
+  color: var(--ink);
+}
+
+.btn-acid:hover {
+  background: var(--purple-main);
+  color: var(--acid-green);
+}
+
+.btn-sm {
+  padding: 7px 11px;
+  font-size: 10px;
+}
+
+.btn-xs {
+  padding: 5px 10px;
+  font-size: 9.5px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Brutalist Stickers */
+.hero-stickers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.starburst-badge {
+  width: 78px;
+  height: 78px;
+  background: var(--acid-green);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1;
+  transform: rotate(-10deg);
+  clip-path: polygon(
+    50% 0%, 61% 14%, 79% 6%, 78% 25%, 97% 28%, 85% 43%, 100% 57%,
+    83% 65%, 88% 83%, 70% 81%, 64% 99%, 50% 87%, 36% 99%, 30% 81%,
+    12% 83%, 17% 65%, 0% 57%, 15% 43%, 3% 28%, 22% 25%, 21% 6%, 39% 14%
+  );
+  filter: drop-shadow(3px 3px 0 var(--ink));
+}
+
+.black-sticker {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1.15;
+  padding: 8px 10px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--purple-main);
+}
+
+.acid-text {
+  color: var(--acid-green);
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.product-card {
+  background: #fff;
+  border: var(--border-w) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.product-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--purple-main);
+}
+
+.card-header-bar {
+  background: var(--cream-dark);
+  border-bottom: 2px solid var(--ink);
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+}
+
+.card-tag {
+  background: var(--purple-main);
+  color: var(--acid-green);
+  padding: 1px 5px;
+}
+
+.card-img-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #f5f3eb;
+  border-bottom: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover .card-img-wrap img {
+  transform: scale(1.04);
+}
+
+.card-info {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.card-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.card-price {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--purple-deep);
+  background: var(--acid-green);
+  border: 2px solid var(--ink);
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.card-meta {
+  font-size: 11px;
+  color: #4b4358;
+}
+
+/* Footer Barcode Strip */
+.shop-footer-strip {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: var(--border-w) dashed var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.barcode-lines {
+  width: 170px;
+  height: 30px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0px, var(--ink) 2px,
+    transparent 2px, transparent 4px,
+    var(--ink) 4px, var(--ink) 7px,
+    transparent 7px, transparent 9px,
+    var(--ink) 9px, var(--ink) 10px,
+    transparent 10px, transparent 13px
+  );
+}
+
+.barcode-caption {
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  margin-top: 3px;
+}
+
+/* ==========================================================================
+   LOOKBOOK WINDOW
+   ========================================================================== */
+
+.lookbook-frame {
+  position: relative;
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.lookbook-frame img {
+  width: 100%;
+  display: block;
+  transition: filter 0.2s ease;
+}
+
+.lookbook-frame.is-dither img {
+  filter: grayscale(1) contrast(2.3) brightness(1.05);
+}
+
+.lookbook-stamp {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: var(--acid-green);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  padding: 3px 7px;
+}
+
+.lookbook-meta {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SLACK-STYLE RETRO DROP CHAT WINDOW
+   ========================================================================== */
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  height: 350px;
+}
+
+.chat-sidebar {
+  background: var(--cream-dark);
+  border-right: var(--border-w) solid var(--ink);
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.chat-team-box {
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: 5px 7px;
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  margin-bottom: 12px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.chat-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--purple-deep);
+  margin: 10px 0 5px;
+}
+
+.chat-channels {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 11.5px;
+}
+
+.chat-channels li {
+  padding: 4px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-channels li.is-active {
+  background: var(--purple-main);
+  color: var(--acid-green);
+  font-weight: 700;
+  border: 1.5px solid var(--ink);
+}
+
+.unread-pill {
+  background: var(--acid-green);
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 99px;
+  border: 1.5px solid var(--ink);
+}
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  min-width: 0;
+}
+
+.chat-header-bar {
+  padding: 7px 10px;
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  background: #fff;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-msg {
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: 7px 9px;
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: 11.5px;
+}
+
+.chat-msg-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 3px;
+  font-size: 10.5px;
+  color: var(--purple-main);
+}
+
+.chat-msg p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.chat-input-bar {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-top: 2px solid var(--ink);
+  background: var(--cream-dark);
+}
+
+.chat-input-bar input {
+  flex: 1;
+  border: 2px solid var(--ink);
+  padding: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: #fff;
+}
+
+/* ==========================================================================
+   CART, SIZE GUIDE & ABOUT WINDOWS
+   ========================================================================== */
+
+.cart-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 110px;
+  margin-bottom: 12px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 26px 10px;
+  border: 2px dashed var(--ink);
+  font-size: 12px;
+  color: #5b526a;
+}
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  background: #fff;
+  border: 2px solid var(--ink);
+  padding: 7px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.cart-row img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border: 1.5px solid var(--ink);
+}
+
+.cart-row-title {
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.cart-row-sub {
+  font-size: 10.5px;
+  color: var(--purple-main);
+}
+
+.cart-remove-btn {
+  background: var(--cream-dark);
+  border: 2px solid var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  padding: 4px 6px;
+}
+
+.cart-remove-btn:hover {
+  background: var(--ink);
+  color: var(--acid-green);
+}
+
+.cart-summary {
+  border-top: var(--border-w) solid var(--ink);
+  padding-top: 10px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.summary-total {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--purple-deep);
+  margin-bottom: 12px;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Size Table */
+.doc-lead {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.retro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  background: #fff;
+  border: 2px solid var(--ink);
+}
+
+.retro-table th, .retro-table td {
+  border: 2px solid var(--ink);
+  padding: 7px 8px;
+  text-align: center;
+}
+
+.retro-table th {
+  background: var(--purple-deep);
+  color: var(--acid-green);
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+}
+
+.doc-note {
+  margin-top: 12px;
+  background: var(--acid-bright);
+  border: 2px solid var(--ink);
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Manifesto / About */
+.about-headline {
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 0.98;
+  margin-bottom: 12px;
+  color: var(--purple-deep);
+}
+
+.about-body p {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+
+.about-globe-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--purple-soft);
+  border: 2px solid var(--ink);
+  padding: 10px;
+}
+
+.globe-title {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.globe-sub {
+  font-size: 10.5px;
+}
+
+/* ==========================================================================
+   DYNAMIC POPUP MINI-WINDOWS (PRODUCT DETAIL + STACKED SYSTEM ALERTS!)
+   ========================================================================== */
+
+.product-popup-grid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 14px;
+}
+
+.popup-img-box {
+  border: 2px solid var(--ink);
+  background: #f5f3eb;
+  position: relative;
+}
+
+.popup-img-box img {
+  width: 100%;
+  display: block;
+}
+
+.popup-img-box.is-dither img {
+  filter: grayscale(1) contrast(2.2);
+}
+
+.popup-dither-btn {
+  width: 100%;
+  border: none;
+  border-top: 2px solid var(--ink);
+  background: var(--cream-dark);
+  padding: 5px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+}
+
+.popup-dither-btn:hover {
+  background: var(--acid-green);
+}
+
+.popup-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.1;
+  margin: 0 0 6px;
+}
+
+.popup-price-badge {
+  display: inline-block;
+  background: var(--acid-green);
+  border: 2px solid var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  padding: 3px 8px;
+  margin-bottom: 10px;
+}
+
+.popup-desc {
+  font-size: 11.5px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.size-picker-label {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  margin-bottom: 6px;
+}
+
+.size-picker {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.size-opt {
+  width: 38px;
+  height: 32px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+}
+
+.size-opt.is-selected {
+  background: var(--purple-main);
+  color: var(--acid-green);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Stacked Brutalist SYSTEM Alert Mini-Window (Reference Image 1!) */
+.system-alert-window {
+  box-shadow:
+    5px -5px 0 -2px var(--cream), 5px -5px 0 var(--ink),
+    10px -10px 0 -2px var(--acid-green), 10px -10px 0 var(--ink),
+    8px 8px 0 var(--ink);
+}
+
+.system-alert-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.system-alert-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.system-alert-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.vip-input {
+  width: 100%;
+  border: 2px solid var(--ink);
+  padding: 7px 9px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-bottom: 10px;
+  background: #fff;
+}
+
+/* ==========================================================================
+   BOTTOM TASKBAR DOCK
+   ========================================================================== */
+
+.os-dock {
+  position: fixed;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4500;
+}
+
+.dock-inner {
+  display: flex;
+  gap: 6px;
+  background: var(--cream);
+  border: var(--border-w) solid var(--ink);
+  padding: 4px 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.dock-inner:empty {
+  display: none;
+}
+
+.dock-pill {
+  background: var(--purple-soft);
+  border: 2px solid var(--ink);
+  padding: 4px 9px;
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--ink);
+}
+
+.dock-pill.is-focused {
+  background: var(--acid-green);
+}
+
+/* ==========================================================================
+   RESPONSIVE FALLBACK FOR SMALL SCREENS
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .desktop-widget,
+  .desktop-ticker-card {
+    display: none;
+  }
+
+  .os-window {
+    left: 12px !important;
+    width: calc(100vw - 24px) !important;
+    max-width: 680px;
+  }
+
+  .desktop-icons {
+    flex-direction: row;
+    top: auto;
+    bottom: 46px;
+    left: 10px;
+    right: 10px;
+    justify-content: center;
+    overflow-x: auto;
+  }
+
+  .icon-trash {
+    margin-top: 0;
+  }
+
+  .menubar-center {
+    display: none;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-popup-grid {
+    grid-template-columns: 1fr;
+  }
+}
