@@ -50,9 +50,9 @@ const PRODUCTS = [
 ];
 
 const TRACKS = [
-  { title: 'WEEZY_ACID_99.MP3', notes: [220, 277.18, 329.63, 440, 329.63, 277.18] },
-  { title: 'CYBER_PLUM_FM.WAV', notes: [196, 246.94, 293.66, 392, 293.66, 246.94] },
-  { title: 'WEEZY_BOOT_00.MID', notes: [261.63, 329.63, 392, 523.25, 392, 329.63] }
+  { title: 'NEO_CITY_99.MP3', notes: [220, 277.18, 329.63, 440, 329.63, 277.18] },
+  { title: 'CYBER_BLUE_FM.WAV', notes: [196, 246.94, 293.66, 392, 293.66, 246.94] },
+  { title: 'WEEZY_SKYLINE.MID', notes: [261.63, 329.63, 392, 523.25, 392, 329.63] }
 ];
 
 const state = {
@@ -383,7 +383,7 @@ function spawnSystemPopup({ title = 'SYSTEM', message, primaryLabel = 'YES', sec
     </div>
     <div class="system-alert-body">
       <svg viewBox="0 0 56 50" width="54" height="48" fill="none" style="flex-shrink:0;" aria-hidden="true">
-        <path d="M28 4L53 46H3L28 4Z" fill="#A3E635" stroke="#110B1A" stroke-width="3.5" stroke-linejoin="miter"/>
+        <path d="M28 4L53 46H3L28 4Z" fill="#38BDF8" stroke="#0A091C" stroke-width="3.5" stroke-linejoin="miter"/>
         <rect x="25.5" y="17" width="5" height="14" fill="#110B1A"/>
         <rect x="25.5" y="35" width="5" height="5" fill="#110B1A"/>
       </svg>
