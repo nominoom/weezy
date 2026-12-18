@@ -370,7 +370,7 @@ function openProductPopup(productId) {
           </button>
 
           <div class="popup-footnote">
-            <span>DESIGNED BY 3 FRIENDS // WEEZY</span>
+            <span>THREE HOMIES TRYNA BRING BACK THE 2000S // WEEZY</span>
             <span>FILE: ${product.file}</span>
           </div>
         </div>
