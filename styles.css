@@ -1035,7 +1035,7 @@ body.theme-purple-grid {
 .coming-soon-stage {
   position: relative;
   min-height: calc(100vh - 230px);
-  background: var(--purple-soft);
+  background: linear-gradient(155deg, #2e1065 0%, #5b21b6 55%, #3b0764 100%);
   border: var(--border-w) solid var(--ink);
   box-shadow: var(--shadow-hard);
   display: grid;
@@ -1043,6 +1043,7 @@ body.theme-purple-grid {
   padding: 42px 24px;
   overflow: hidden;
   text-align: center;
+  color: var(--cream);
 }
 
 .coming-soon-inner {
@@ -1087,7 +1088,8 @@ body.theme-purple-grid {
   font-size: clamp(38px, 6vw, 68px);
   line-height: 0.96;
   margin: 0 0 12px;
-  color: var(--ink);
+  color: var(--cream);
+  text-shadow: 4px 4px 0 var(--ink);
   letter-spacing: -0.02em;
 }
 
@@ -1096,6 +1098,7 @@ body.theme-purple-grid {
   line-height: 1.55;
   margin: 0 0 22px;
   max-width: 440px;
+  color: var(--purple-soft);
 }
 
 .cs-signup-form {
@@ -1133,13 +1136,13 @@ body.theme-purple-grid {
 .cs-socials-wrap {
   width: 100%;
   padding-top: 20px;
-  border-top: 2px dashed var(--ink);
+  border-top: 2px dashed rgba(125, 211, 252, 0.45);
 }
 
 .cs-socials-label {
   font-family: var(--font-pixel);
   font-size: 10px;
-  color: var(--purple-deep);
+  color: var(--acid-bright);
   margin-bottom: 12px;
 }
 
