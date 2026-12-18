@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 
 <body class="theme-acid-wave">
@@ -223,10 +223,14 @@
             <div class="widget-sub">WEEZY_OS // DROP_04</div>
 
             <div class="widget-meters">
-              <div class="meter-row">
-                <span>VOL</span>
-                <div class="meter-track">
-                  <div class="meter-fill meter-green" id="volMeter" style="width: 78%"></div>
+              <div class="meter-row vol-slider-row">
+                <label for="volSlider">VOL</label>
+                <div class="retro-slider-wrap">
+                  <div class="meter-track">
+                    <div class="meter-fill meter-green" id="volMeter" style="width: 50%"></div>
+                  </div>
+                  <input type="range" id="volSlider" class="retro-vol-slider" min="0" max="100" value="50"
+                    aria-label="Background music volume" />
                 </div>
               </div>
               <div class="meter-row">
@@ -704,7 +708,7 @@
   </footer>
 
   <audio id="bgMusic" src="./assets/bgm.mp3" preload="auto"></audio>
-  <script src="./app.js?v=9"></script>
+  <script src="./app.js?v=10"></script>
 </body>
 
 </html>

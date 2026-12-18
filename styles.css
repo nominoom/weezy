@@ -399,6 +399,55 @@ body.theme-purple-grid {
   background: var(--slime-green);
 }
 
+/* Interactive Retro Brutalist Volume Slider */
+.retro-slider-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 16px;
+}
+
+.retro-slider-wrap .meter-track {
+  width: 100%;
+  pointer-events: none;
+}
+
+.retro-vol-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: var(--cursor-pointer);
+}
+
+.retro-vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 16px;
+  background: var(--purple-main);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: var(--cursor-pointer);
+}
+
+.retro-vol-slider::-webkit-slider-thumb:hover {
+  background: var(--acid-green);
+}
+
+.retro-vol-slider::-moz-range-thumb {
+  width: 13px;
+  height: 16px;
+  background: var(--purple-main);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: var(--cursor-pointer);
+}
+
 .widget-player {
   display: flex;
   align-items: center;

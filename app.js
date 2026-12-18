@@ -808,15 +808,22 @@ function init() {
   const bgmPill = document.getElementById('bgmToggleBtn');
   const trackLabel = document.getElementById('playerTrack');
   const volMeter = document.getElementById('volMeter');
+  const volSlider = document.getElementById('volSlider');
   const cpuMeter = document.getElementById('cpuMeter');
 
   let userPausedBgm = false;
   let meterTimer = null;
 
   if (bgAudio) {
-    bgAudio.volume = 0.5;
+    bgAudio.volume = volSlider ? Number(volSlider.value) / 100 : 0.5;
     bgAudio.src = TRACKS[state.trackIdx].src;
   }
+
+  volSlider?.addEventListener('input', (e) => {
+    const pct = Number(e.target.value);
+    if (bgAudio) bgAudio.volume = pct / 100;
+    if (volMeter) volMeter.style.width = `${pct}%`;
+  });
 
   function updateBgmUI() {
     const playing = Boolean(bgAudio && !bgAudio.paused);
