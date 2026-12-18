@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WEEZY // Y2K DIGITAL APPAREL OS</title>
+  <title>WEEZY // COMING SOON</title>
   <link rel="icon" type="image/png" href="./assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=12" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
 </head>
 
 <body class="theme-acid-wave">
@@ -21,38 +21,14 @@
   <!-- Top OS Menu Bar -->
   <header class="os-menubar" role="banner">
     <div class="menubar-left">
-      <button class="menu-brand" id="brandMenuBtn" data-action="open-window" data-target="win-shop">
+      <button class="menu-brand" id="brandMenuBtn" data-action="open-tab" data-tab="shop">
         <img src="./assets/logo.png" alt="WEEZY Logo" class="brand-logo-img" />
         <span>WEEZY</span>
       </button>
 
       <nav class="menubar-nav" aria-label="OS Menu">
-        <div class="menu-item-wrap">
-          <button class="menu-trigger" data-menu="shopMenu">Shop</button>
-          <div class="retro-dropdown" id="shopMenu" hidden>
-            <div class="dropdown-header">Shop</div>
-            <button class="dropdown-opt" data-action="open-window" data-target="win-shop">All Drop_04 Items</button>
-            <button class="dropdown-opt" data-action="filter-cat" data-cat="outerwear">Outerwear</button>
-            <button class="dropdown-opt" data-action="filter-cat" data-cat="tops">Graphic Tees</button>
-            <button class="dropdown-opt" data-action="filter-cat" data-cat="bottoms">Cargo Bottoms</button>
-            <div class="dropdown-divider"></div>
-            <button class="dropdown-opt" data-action="open-window" data-target="win-cart">Open Bag.bin</button>
-          </div>
-        </div>
-
-        <div class="menu-item-wrap">
-          <button class="menu-trigger" data-menu="windowMenu">Window</button>
-          <div class="retro-dropdown" id="windowMenu" hidden>
-            <div class="dropdown-header">Window</div>
-            <button class="dropdown-opt" data-action="open-window" data-target="win-shop">WEEZY_SHOP.EXE</button>
-            <button class="dropdown-opt" data-action="open-window" data-target="win-lookbook">LOOKBOOK.PX</button>
-            <button class="dropdown-opt" data-action="open-window" data-target="win-chat">DROP_CHAT</button>
-            <button class="dropdown-opt" data-action="open-window" data-target="win-about">ABOUT_US.TXT</button>
-            <button class="dropdown-opt" data-action="open-window" data-target="win-size">SIZE_GUIDE.TXT</button>
-            <div class="dropdown-divider"></div>
-            <button class="dropdown-opt" data-action="tile-windows">Reset Fullscreen</button>
-          </div>
-        </div>
+        <button class="menu-trigger" data-action="open-tab" data-tab="shop">Home</button>
+        <button class="menu-trigger" data-action="open-tab" data-tab="about">About Us</button>
 
         <div class="menu-item-wrap">
           <button class="menu-trigger" data-menu="viewMenu">View</button>
@@ -68,20 +44,14 @@
             <button class="dropdown-opt" data-action="toggle-sound">Toggle UI Click FX</button>
           </div>
         </div>
-
-        <button class="menu-trigger" data-action="open-tab" data-tab="about">About Us</button>
-        <button class="menu-trigger" data-action="open-vip">VIP_Access!</button>
       </nav>
     </div>
 
-    <div class="menubar-center" id="activeWindowTitle">/weezy/drop_04 — WEEZY_SHOP.EXE</div>
+    <div class="menubar-center" id="activeWindowTitle">/weezy — COMING_SOON.EXE</div>
 
     <div class="menubar-right">
       <button class="menubar-pill" id="bgmToggleBtn" title="Toggle background music">BGM: PLAY</button>
       <button class="menubar-pill" id="soundToggleBtn" title="Toggle retro UI sounds">SFX: ON</button>
-      <button class="menubar-pill cart-pill" data-action="open-window" data-target="win-cart">
-        BAG [<span id="menubarCartCount">0</span>]
-      </button>
       <span class="menubar-clock" id="menubarClock">TUE DEC 15 08:17 PM</span>
     </div>
   </header>
@@ -94,85 +64,16 @@
       <span>THREE HOMIES TRYNA BRING BACK THE 2000S</span>
       <span>THREE HOMIES TRYNA BRING BACK THE 2000S</span>
     </div>
-    <!-- Desktop Icons (visible when main window is un-maximized / minimized) -->
-    <nav class="desktop-icons" aria-label="Desktop Shortcuts">
-      <button class="desktop-icon" data-open="win-shop">
-        <span class="icon-box icon-purple">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <path d="M6 10h20l-2 16H8L6 10z" fill="#38BDF8" stroke="#0A091C" stroke-width="2.2" />
-            <path d="M11 10V7a5 5 0 0 1 10 0v3" stroke="#0A091C" stroke-width="2.2" />
-            <rect x="13" y="15" width="6" height="6" fill="#7C3AED" stroke="#0A091C" stroke-width="1.8" />
-          </svg>
-        </span>
-        <span class="icon-label">WEEZY.EXE</span>
-      </button>
-
-      <button class="desktop-icon" data-open="win-lookbook">
-        <span class="icon-box icon-green">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <rect x="4" y="6" width="24" height="20" fill="#F4F1E8" stroke="#110B1A" stroke-width="2.2" />
-            <circle cx="11" cy="13" r="2.5" fill="#7C3AED" stroke="#110B1A" stroke-width="1.6" />
-            <path d="M5 23l7-6 5 4 4-3 6 5" fill="#38BDF8" stroke="#0A091C" stroke-width="2" />
-          </svg>
-        </span>
-        <span class="icon-label">LOOKBOOK.PX</span>
-      </button>
-
-      <button class="desktop-icon" data-open="win-chat">
-        <span class="icon-box icon-cream">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <path d="M5 6h22v15H13l-6 5v-5H5V6z" fill="#38BDF8" stroke="#0A091C" stroke-width="2.2" />
-            <line x1="10" y1="12" x2="22" y2="12" stroke="#110B1A" stroke-width="2.2" />
-            <line x1="10" y1="16" x2="18" y2="16" stroke="#110B1A" stroke-width="2.2" />
-          </svg>
-        </span>
-        <span class="icon-label">DROP_CHAT</span>
-      </button>
-
-      <button class="desktop-icon" data-open="win-size">
-        <span class="icon-box icon-cream">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <path d="M7 4h12l6 6v18H7V4z" fill="#F4F1E8" stroke="#110B1A" stroke-width="2.2" />
-            <path d="M19 4v6h6" stroke="#110B1A" stroke-width="2.2" />
-            <line x1="11" y1="15" x2="21" y2="15" stroke="#5B21B6" stroke-width="2.2" />
-            <line x1="11" y1="20" x2="19" y2="20" stroke="#5B21B6" stroke-width="2.2" />
-          </svg>
-        </span>
-        <span class="icon-label">SIZE_GUIDE</span>
-      </button>
-
-      <button class="desktop-icon" data-open="win-about">
-        <span class="icon-box icon-purple">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <circle cx="16" cy="16" r="11" fill="#38BDF8" stroke="#0A091C" stroke-width="2.2" />
-            <ellipse cx="16" cy="16" rx="5.5" ry="11" stroke="#110B1A" stroke-width="1.8" />
-            <line x1="5" y1="16" x2="27" y2="16" stroke="#110B1A" stroke-width="1.8" />
-          </svg>
-        </span>
-        <span class="icon-label">ABOUT_US.TXT</span>
-      </button>
-
-      <button class="desktop-icon icon-trash" data-open="win-cart">
-        <span class="icon-box icon-green">
-          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
-            <path d="M8 9h16l-1.5 18h-13L8 9z" fill="#F4F1E8" stroke="#110B1A" stroke-width="2.2" />
-            <line x1="6" y1="9" x2="26" y2="9" stroke="#110B1A" stroke-width="2.4" />
-            <rect x="12" y="5" width="8" height="4" fill="#7C3AED" stroke="#110B1A" stroke-width="2" />
-          </svg>
-        </span>
-        <span class="icon-label">BAG.BIN (<span id="desktopCartCount">0</span>)</span>
-      </button>
-    </nav>
 
     <!-- =========================================================
-         WINDOW 1: MAIN FULL-SCREEN STOREFRONT (WEEZY_SHOP.EXE)
+         WINDOW 1: MAIN FULL-SCREEN WINDOW (WEEZY // COMING SOON)
     ========================================================== -->
     <section class="os-window main-fullscreen-window active-window" id="win-shop"
-      data-title="/weezy/drop_04 — WEEZY_SHOP.EXE" style="top: 46px; left: 160px; width: 920px;">
+      data-title="/weezy — COMING_SOON.EXE" style="top: 46px; left: 160px; width: 920px;">
       <div class="window-titlebar titlebar-purple">
         <div class="titlebar-left">
           <span class="win-dot-tag"></span>
-          <span class="window-title">WEEZY_SHOP.EXE — DROP 04 // NEO_CITY</span>
+          <span class="window-title">WEEZY.EXE — COMING SOON</span>
         </div>
         <div class="window-controls">
           <button class="win-btn" data-minimize="win-shop" aria-label="Minimize">_</button>
@@ -181,41 +82,26 @@
         </div>
       </div>
 
-      <!-- Primary OS Window Tabs (Shop vs About Us) -->
-      <div class="main-nav-tabs" role="tablist" aria-label="Main Storefront Sections">
+      <!-- Primary OS Window Tabs (Coming Soon vs About Us) -->
+      <div class="main-nav-tabs" role="tablist" aria-label="WEEZY Sections">
         <button class="main-tab-btn is-active" data-main-tab="shop" role="tab" aria-selected="true">
-          &#9635; SHOP // DROP_04
+          &#9635; COMING_SOON.EXE
         </button>
         <button class="main-tab-btn" data-main-tab="about" role="tab" aria-selected="false">
           &#9733; ABOUT_US // OUR HISTORY
         </button>
       </div>
 
-      <!-- Brutalist Toolbar inside Main Window (Shop Filters) -->
-      <div class="window-toolbar" id="shopToolbar">
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">&#9906;</span>
-          <input type="text" id="shopSearch" class="retro-search"
-            placeholder="Search WEEZY drop_04 (hoodie, cargo, tee, jacket...)" />
-        </div>
-        <div class="filter-tabs" role="tablist">
-          <button class="tab-btn is-active" data-cat="all">ALL [4]</button>
-          <button class="tab-btn" data-cat="outerwear">OUTERWEAR</button>
-          <button class="tab-btn" data-cat="tops">TOPS</button>
-          <button class="tab-btn" data-cat="bottoms">BOTTOMS</button>
-        </div>
-      </div>
-
-      <!-- Full-Screen Split Workspace: Left Retro OS Sidebar + Main Storefront -->
+      <!-- Full-Screen Split Workspace: Left Retro Audio Sidebar + Main View -->
       <div class="shop-shell">
-        <aside class="shop-os-sidebar" aria-label="WEEZY System & Quick Apps">
-          <!-- System Monitor + Music Player Widget -->
+        <aside class="shop-os-sidebar" aria-label="WEEZY Audio Player & Status">
+          <!-- Spinning Logo + Clock + Volume + Music Player Widget -->
           <div class="sidebar-widget">
             <div class="widget-logo-stage" aria-hidden="true">
               <img src="./assets/logo.png" alt="WEEZY Spinning Logo" class="widget-spinning-logo" />
             </div>
             <div class="widget-clock" id="widgetClock">08:17 PM</div>
-            <div class="widget-sub">WEEZY_OS // DROP_04</div>
+            <div class="widget-sub">WEEZY_OS // ONLINE</div>
 
             <div class="widget-meters">
               <div class="meter-row vol-slider-row">
@@ -232,12 +118,6 @@
                 <span>CPU</span>
                 <div class="meter-track">
                   <div class="meter-fill meter-purple" id="cpuMeter" style="width: 42%"></div>
-                </div>
-              </div>
-              <div class="meter-row">
-                <span>STK</span>
-                <div class="meter-track">
-                  <div class="meter-fill meter-lime" id="stockMeter" style="width: 64%"></div>
                 </div>
               </div>
             </div>
@@ -257,71 +137,79 @@
             </div>
           </div>
 
-          <!-- Quick Launch Mini-Windows Menu -->
+          <!-- Quick Navigation -->
           <div class="sidebar-apps">
-            <div class="sidebar-apps-header">MINI_WINDOWS.DIR</div>
-            <button class="app-shortcut-btn" data-open="win-lookbook">
-              <span class="app-dot dot-green"></span> LOOKBOOK.PX
-            </button>
-            <button class="app-shortcut-btn" data-open="win-chat">
-              <span class="app-dot dot-purple"></span> DROP_CHAT <span class="unread-pill">4</span>
-            </button>
-            <button class="app-shortcut-btn" data-open="win-size">
-              <span class="app-dot dot-cream"></span> SIZE_GUIDE.TXT
+            <div class="sidebar-apps-header">DIRECTORY</div>
+            <button class="app-shortcut-btn" data-action="open-tab" data-tab="shop">
+              <span class="app-dot dot-green"></span> COMING_SOON.EXE
             </button>
             <button class="app-shortcut-btn" data-action="open-tab" data-tab="about">
               <span class="app-dot dot-purple"></span> ABOUT_US.TAB
             </button>
-            <button class="app-shortcut-btn" data-open="win-cart">
-              <span class="app-dot dot-green"></span> BAG.BIN (<span id="sidebarCartCount">0</span>)
-            </button>
           </div>
 
-          <!-- Ticker Info -->
+          <!-- Motto Card -->
           <div class="sidebar-ticker">
-            <div class="ticker-label">WEEZY_OS v2.04</div>
+            <div class="ticker-label">WEEZY_OS</div>
             <div>
-              NEO_CITY // FW99<br />
-              FREE SHIPPING OVER $150<br />
-              HEAVYWEIGHT Y2K APPAREL
+              THREE HOMIES TRYNA<br />
+              BRING BACK THE 2000S.<br />
+              DROP 01 LOADING...
             </div>
           </div>
         </aside>
 
         <div class="window-body shop-body">
-          <!-- TAB PANEL 1: SHOP -->
+          <!-- TAB PANEL 1: COMING SOON -->
           <div class="main-tab-panel" id="tab-shop">
-            <div class="shop-hero">
-              <div class="hero-copy">
-                <div class="hero-kicker">EST. 1999 // DIGITAL STREETWEAR ARCHIVE</div>
-                <h1 class="hero-display">WEEZY<br /><span>NEO CITY 99</span></h1>
-                <p class="hero-desc">
-                  Heavyweight cyber-utilitarian garments engineered in electric violet &amp; neo-city blue. Click any
-                  garment to spawn its draggable inspection mini-window.
+            <section class="coming-soon-stage" aria-labelledby="comingSoonHeading">
+              <div class="about-bg-watermark" aria-hidden="true">THREE HOMIES TRYNA BRING BACK THE 2000S</div>
+
+              <div class="coming-soon-inner">
+                <div class="cs-logo-stage">
+                  <img src="./assets/logo.png" alt="WEEZY Logo" class="cs-spinning-logo" />
+                </div>
+
+                <div class="cs-status-pill">STATUS: LOADING FIRST DROP...</div>
+                <h1 class="cs-headline" id="comingSoonHeading">COMING SOON</h1>
+                <p class="cs-subcopy">
+                  Sign up below to get notified the second <strong>WEEZY</strong> drops.
                 </p>
-                <div class="hero-cta-row">
-                  <button class="brutal-btn btn-dark" data-action="open-window" data-target="win-lookbook">
-                    <span>LAUNCH LOOKBOOK</span>
+
+                <!-- Email Update Signup Form -->
+                <form class="cs-signup-form" id="comingSoonForm">
+                  <input type="email" id="comingSoonEmail" class="cs-email-input"
+                    placeholder="enter your email for drop updates..." required autocomplete="email" />
+                  <button type="submit" class="brutal-btn btn-dark cs-submit-btn">
+                    <span>NOTIFY ME</span>
                     <span class="btn-arrow">&rarr;</span>
                   </button>
-                  <button class="brutal-btn btn-light" data-action="open-vip">JOIN VIP_LIST</button>
+                </form>
+
+                <!-- Socials -->
+                <div class="cs-socials-wrap">
+                  <div class="cs-socials-label">FOLLOW OUR SOCIALS</div>
+                  <div class="cs-socials-row">
+                    <a class="brutal-btn btn-light cs-social-btn" href="https://instagram.com" target="_blank"
+                      rel="noopener noreferrer">
+                      <span>INSTAGRAM</span>
+                    </a>
+                    <a class="brutal-btn btn-light cs-social-btn" href="https://tiktok.com" target="_blank"
+                      rel="noopener noreferrer">
+                      <span>TIKTOK</span>
+                    </a>
+                    <a class="brutal-btn btn-light cs-social-btn" href="https://discord.com" target="_blank"
+                      rel="noopener noreferrer">
+                      <span>DISCORD</span>
+                    </a>
+                    <a class="brutal-btn btn-light cs-social-btn" href="https://x.com" target="_blank"
+                      rel="noopener noreferrer">
+                      <span>X / TWITTER</span>
+                    </a>
+                  </div>
                 </div>
               </div>
-
-              <div class="hero-stickers" aria-hidden="true">
-                <div class="starburst-badge">
-                  <span>DROP<br />04</span>
-                </div>
-                <div class="black-sticker">
-                  LESS<br />CLUTTER<br /><span class="acid-text">MORE</span><br />IMPACT
-                </div>
-              </div>
-            </div>
-
-            <!-- Product Grid -->
-            <div class="product-grid" id="productGrid">
-              <!-- Populated dynamically by app.js -->
-            </div>
+            </section>
           </div>
 
           <!-- TAB PANEL 2: ABOUT US -->
@@ -381,15 +269,15 @@
                     </li>
                     <li>
                       <span class="tl-tag">PHASE_02</span>
-                      <strong>FIRST SAMPLES &amp; GARAGE RUNS</strong>
-                      <p>Hand-pulled our first limited run of 50 tees and custom-dyed heavyweight hoodies—sold out to
-                        friends and local heads in 48 hours.</p>
+                      <strong>SAMPLES &amp; DESIGNS</strong>
+                      <p>Dialing in authentic 2000s boxy fits, heavyweight fabrics, and graphics you can actually feel
+                        at prices everyone can afford.</p>
                     </li>
                     <li>
                       <span class="tl-tag">PHASE_03</span>
-                      <strong>WEEZY // DROP 04</strong>
-                      <p>Launched our interactive retro OS storefront with full cut-and-sew cargos, shell jackets, and
-                        worldwide shipping—still 100% independent.</p>
+                      <strong>DROP 01 // COMING SOON</strong>
+                      <p>First official WEEZY release loading up now. Join the email list on the home tab to get early
+                        access.</p>
                     </li>
                   </ol>
                 </div>
@@ -398,19 +286,16 @@
 
             <div class="about-cta-strip">
               <button class="brutal-btn btn-dark" data-action="open-tab" data-tab="shop">
-                <span>&larr; BACK TO DROP_04 SHOP</span>
-              </button>
-              <button class="brutal-btn btn-acid" data-action="open-window" data-target="win-chat">
-                <span>SAY HI IN #DROP-04 CHAT</span>
+                <span>&larr; BACK TO COMING SOON</span>
               </button>
             </div>
           </div>
 
-          <!-- Brutalist Footer Bar inside Shop -->
+          <!-- Brutalist Footer Bar -->
           <div class="shop-footer-strip">
             <div class="barcode-block">
               <div class="barcode-lines" aria-hidden="true"></div>
-              <div class="barcode-caption">DESIGNED FOR PEOPLE // WEEZY</div>
+              <div class="barcode-caption">THE 2000S NEVER LEFT // WEEZY</div>
             </div>
             <div class="pixel-smiley" title="STAY WIRED :)" aria-hidden="true">
               <svg viewBox="0 0 36 36" width="38" height="38" fill="none">
@@ -425,214 +310,13 @@
       </div>
 
       <div class="window-statusbar">
-        <span id="shopStatusCount">4 ITEMS LOADED</span>
+        <span>STATUS: COMING SOON</span>
         <span>WEEZY_OS // MEM: 640KB OK</span>
       </div>
     </section>
 
     <!-- =========================================================
-         WINDOW 2: LOOKBOOK.PX (Editorial + 1-Bit Dither Mode)
-    ========================================================== -->
-    <section class="os-window" id="win-lookbook" data-title="/weezy/media — LOOKBOOK.PX"
-      style="top: 76px; left: 320px; width: 640px;" hidden>
-      <div class="window-titlebar titlebar-green">
-        <div class="titlebar-left">
-          <span class="window-title">LOOKBOOK.PX — WEEZY FW99 CAMPAIGN</span>
-        </div>
-        <div class="window-controls">
-          <button class="win-btn" data-minimize="win-lookbook">_</button>
-          <button class="win-btn" data-maximize="win-lookbook">&#9633;</button>
-          <button class="win-btn win-close" data-close="win-lookbook">X</button>
-        </div>
-      </div>
-
-      <div class="window-toolbar compact-toolbar">
-        <span class="mono-tag">IMG_0099.RAW // 1999 FISHEYE FLASH</span>
-        <div class="dither-toggle-wrap">
-          <button class="tab-btn is-active" id="lookbookColorBtn">COLOR</button>
-          <button class="tab-btn" id="lookbookDitherBtn">1-BIT RETRO</button>
-        </div>
-      </div>
-
-      <div class="window-body lookbook-body">
-        <div class="lookbook-frame" id="lookbookFrame">
-          <img src="./assets/lookbook.jpg" alt="WEEZY FW99 purple and acid green streetwear editorial lookbook" />
-          <div class="lookbook-stamp">WEEZY // 99</div>
-        </div>
-        <div class="lookbook-meta">
-          <div>
-            <strong>CAMPAIGN:</strong> NEO_CITY FW99<br />
-            <strong>LOCATION:</strong> SECTOR 04 // UNDERGROUND TERMINAL
-          </div>
-          <button class="brutal-btn btn-dark btn-sm" data-action="open-product" data-id="jacket">
-            SHOP JACKET &rarr;
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         WINDOW 3: DROP_CHAT (Retro Slack-Style Community Window)
-    ========================================================== -->
-    <section class="os-window" id="win-chat" data-title="/weezy/net — DROP_CHAT"
-      style="top: 100px; left: 360px; width: 620px;" hidden>
-      <div class="window-titlebar titlebar-cream">
-        <div class="titlebar-circles" aria-hidden="true">
-          <span class="dot-c dot-purple"></span>
-          <span class="dot-c dot-green"></span>
-          <span class="dot-c dot-cream"></span>
-        </div>
-        <span class="window-title title-center">WEEZY_NET // #drop-04</span>
-        <div class="window-controls">
-          <button class="win-btn" data-minimize="win-chat">_</button>
-          <button class="win-btn win-close" data-close="win-chat">X</button>
-        </div>
-      </div>
-
-      <div class="chat-layout">
-        <aside class="chat-sidebar">
-          <div class="chat-team-box">WEEZY_CLUB &#9662;</div>
-          <div class="chat-section-title">Channels</div>
-          <ul class="chat-channels">
-            <li class="is-active"># drop-04 <span class="unread-pill">4</span></li>
-            <li># fit-pics</li>
-            <li># restock-alerts</li>
-            <li># archive-99</li>
-          </ul>
-          <div class="chat-section-title">Online (128)</div>
-          <ul class="chat-channels">
-            <li>@ kiro.px</li>
-            <li>@ neon_sara</li>
-            <li>@ weezy_bot</li>
-          </ul>
-        </aside>
-
-        <div class="chat-main">
-          <div class="chat-header-bar">
-            <span># drop-04</span>
-            <span>Members: [128]</span>
-          </div>
-          <div class="chat-messages" id="chatMessages">
-            <div class="chat-msg">
-              <div class="chat-msg-head"><strong>kiro.px</strong> <span>20:04</span></div>
-              <p>just copped the WEEZY BIOS Zip Hoodie in purple/lime. that piping goes crazy.</p>
-            </div>
-            <div class="chat-msg">
-              <div class="chat-msg-head"><strong>neon_sara</strong> <span>20:11</span></div>
-              <p>anyone know if the PARACHUTE_00 cargos run oversized? checking SIZE_GUIDE.TXT rn</p>
-            </div>
-            <div class="chat-msg">
-              <div class="chat-msg-head"><strong>weezy_bot</strong> <span>20:15</span></div>
-              <p>[SYSTEM] DROP_04 stock moving fast. Free express shipping unlocked at $150+.</p>
-            </div>
-          </div>
-          <form class="chat-input-bar" id="chatForm">
-            <input type="text" id="chatInput" placeholder="Post to #drop-04..." autocomplete="off" />
-            <button type="submit" class="brutal-btn btn-dark btn-xs">Send</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         WINDOW 4: SHOPPING BAG (BAG.BIN)
-    ========================================================== -->
-    <section class="os-window" id="win-cart" data-title="/weezy/checkout — BAG.BIN"
-      style="top: 84px; left: 480px; width: 440px;" hidden>
-      <div class="window-titlebar titlebar-purple">
-        <div class="titlebar-left">
-          <span class="window-title">BAG.BIN — YOUR CART</span>
-        </div>
-        <div class="window-controls">
-          <button class="win-btn" data-minimize="win-cart">_</button>
-          <button class="win-btn win-close" data-close="win-cart">X</button>
-        </div>
-      </div>
-
-      <div class="window-body cart-body">
-        <div id="cartItemsContainer" class="cart-items-list">
-          <!-- Dynamic cart items -->
-        </div>
-
-        <div class="cart-summary">
-          <div class="summary-line">
-            <span>SHIPPING</span>
-            <span id="cartShipping">$0.00</span>
-          </div>
-          <div class="summary-line summary-total">
-            <span>TOTAL</span>
-            <span id="cartTotal">$0.00</span>
-          </div>
-          <div class="cart-actions">
-            <button class="brutal-btn btn-light btn-sm" id="clearCartBtn">CLEAR</button>
-            <button class="brutal-btn btn-acid btn-sm" id="checkoutBtn">
-              <span>CHECKOUT</span>
-              <span class="btn-arrow">&rarr;</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         WINDOW 5: SIZE_GUIDE.TXT
-    ========================================================== -->
-    <section class="os-window" id="win-size" data-title="/weezy/docs — SIZE_GUIDE.TXT"
-      style="top: 120px; left: 300px; width: 460px;" hidden>
-      <div class="window-titlebar titlebar-green">
-        <div class="titlebar-left">
-          <span class="window-title">SIZE_GUIDE.TXT — FIT SPECS</span>
-        </div>
-        <div class="window-controls">
-          <button class="win-btn" data-minimize="win-size">_</button>
-          <button class="win-btn win-close" data-close="win-size">X</button>
-        </div>
-      </div>
-      <div class="window-body doc-body">
-        <p class="doc-lead">ALL WEEZY GARMENTS ARE CUT WITH AN AUTHENTIC 1999 BOXY / OVERSIZED SILHOUETTE.</p>
-        <table class="retro-table">
-          <thead>
-            <tr>
-              <th>SIZE</th>
-              <th>CHEST (IN)</th>
-              <th>LENGTH (IN)</th>
-              <th>WAIST (IN)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>S</td>
-              <td>22.5</td>
-              <td>26.5</td>
-              <td>28-30</td>
-            </tr>
-            <tr>
-              <td>M</td>
-              <td>24.0</td>
-              <td>27.5</td>
-              <td>30-32</td>
-            </tr>
-            <tr>
-              <td>L</td>
-              <td>25.5</td>
-              <td>28.5</td>
-              <td>32-34</td>
-            </tr>
-            <tr>
-              <td>XL</td>
-              <td>27.0</td>
-              <td>29.5</td>
-              <td>34-36</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="doc-note">TIP: Stay true to size for a relaxed Y2K drape, or size up for full cyber-baggy volume.
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         WINDOW 6: ABOUT_US.TXT (Founders History Mini-Window)
+         POP-OUT MINI-WINDOW: ABOUT_US.TXT
     ========================================================== -->
     <section class="os-window" id="win-about" data-title="/weezy/docs — ABOUT_US.TXT"
       style="top: 96px; left: 300px; width: 540px;" hidden>
@@ -686,15 +370,14 @@
           </svg>
           <div>
             <div class="globe-title">100% INDEPENDENT // 3 FRIENDS.</div>
-            <div class="globe-sub">WORLDWIDE DISPATCH // EST. WITH ZERO INVESTORS</div>
+            <div class="globe-sub">THE 2000S NEVER LEFT // WEEZY</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         DYNAMIC MINI-WINDOW POPUP CONTAINER
-         (Product Detail Mini-Windows + Stacked SYSTEM Alerts!)
+         DYNAMIC MINI-WINDOW POPUP CONTAINER (Stacked SYSTEM Alerts!)
     ========================================================== -->
     <div id="dynamicWindowsLayer"></div>
   </main>
@@ -705,7 +388,7 @@
   </footer>
 
   <audio id="bgMusic" src="./assets/bgm.mp3" preload="auto"></audio>
-  <script src="./app.js?v=12"></script>
+  <script src="./app.js?v=13"></script>
 </body>
 
 </html>

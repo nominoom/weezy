@@ -524,7 +524,7 @@ function switchMainTab(tabName) {
     activeTitle.textContent =
       tabName === 'about'
         ? '/weezy/history — ABOUT_US.TAB'
-        : '/weezy/drop_04 — WEEZY_SHOP.EXE';
+        : '/weezy — COMING_SOON.EXE';
   }
   playBeep(tabName === 'about' ? 800 : 700, 0.04);
 }
@@ -918,6 +918,22 @@ function init() {
   document.getElementById('nextTrackBtn')?.addEventListener('click', () => {
     loadTrack(state.trackIdx + 1, true);
     playBeep(760, 0.03);
+  });
+
+  // Coming Soon Email Signup Form -> triggers stacked SYSTEM confirmation mini-window
+  const csForm = document.getElementById('comingSoonForm');
+  const csEmail = document.getElementById('comingSoonEmail');
+  csForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = csEmail?.value?.trim();
+    if (!email) return;
+    csEmail.value = '';
+    spawnSystemPopup({
+      title: 'SYSTEM // YOU ARE ON THE LIST',
+      message: `${email.toUpperCase()} HAS BEEN REGISTERED! WE WILL HIT YOU UP THE SECOND WEEZY DROPS.`,
+      primaryLabel: 'LETS GO',
+      secondaryLabel: null
+    });
   });
 
   // Retro #drop-04 Community Chat
