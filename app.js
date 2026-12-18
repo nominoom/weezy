@@ -779,34 +779,100 @@ function init() {
   }
   document.getElementById('soundToggleBtn')?.addEventListener('click', toggleSound);
 
-  // Retro Mini Synth Music Player
+  // Background Music Player (./assets/bgm.mp3)
+  const bgAudio = document.getElementById('bgMusic');
   const playBtn = document.getElementById('playTrackBtn');
+  const bgmPill = document.getElementById('bgmToggleBtn');
   const trackLabel = document.getElementById('playerTrack');
+  const volMeter = document.getElementById('volMeter');
+  const cpuMeter = document.getElementById('cpuMeter');
 
-  function updateTrackUI() {
-    if (trackLabel) trackLabel.textContent = TRACKS[state.trackIdx].title;
+  const VOL_LEVELS = [0.45, 0.75, 1.0, 0.2];
+  let volIdx = 0;
+  let userPausedBgm = false;
+  let meterTimer = null;
+
+  if (bgAudio) {
+    bgAudio.volume = VOL_LEVELS[volIdx];
+    bgAudio.loop = true;
+  }
+
+  function updateBgmUI() {
+    const playing = Boolean(bgAudio && !bgAudio.paused);
+    state.isPlaying = playing;
+    if (trackLabel) trackLabel.textContent = playing ? 'WEEZY_BGM_99.MP3' : 'PAUSED // BGM_99';
     if (playBtn) {
-      playBtn.innerHTML = state.isPlaying ? '&#10074;&#10074;' : '&#9654;';
-      playBtn.classList.toggle('is-playing', state.isPlaying);
+      playBtn.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+      playBtn.classList.toggle('is-playing', playing);
+    }
+    if (bgmPill) {
+      bgmPill.textContent = playing ? 'BGM: ON' : 'BGM: OFF';
+      bgmPill.classList.toggle('is-playing', playing);
+    }
+    if (volMeter && bgAudio) {
+      volMeter.style.width = `${Math.round(bgAudio.volume * 100)}%`;
+    }
+    if (playing && !meterTimer) {
+      meterTimer = setInterval(() => {
+        if (cpuMeter) cpuMeter.style.width = `${32 + Math.floor(Math.random() * 48)}%`;
+      }, 360);
+    } else if (!playing && meterTimer) {
+      clearInterval(meterTimer);
+      meterTimer = null;
+      if (cpuMeter) cpuMeter.style.width = '28%';
     }
   }
 
-  playBtn?.addEventListener('click', () => {
-    state.isPlaying = !state.isPlaying;
-    if (state.isPlaying) startSynthLoop();
-    else stopSynthLoop();
-    updateTrackUI();
-  });
+  function startBgm() {
+    if (!bgAudio) return;
+    bgAudio.play().then(() => {
+      updateBgmUI();
+    }).catch(() => {
+      // Browser blocked autoplay until user gesture
+      updateBgmUI();
+    });
+  }
+
+  function toggleBgm() {
+    if (!bgAudio) return;
+    if (bgAudio.paused) {
+      userPausedBgm = false;
+      startBgm();
+    } else {
+      userPausedBgm = true;
+      bgAudio.pause();
+      updateBgmUI();
+    }
+  }
+
+  // Try autoplay on load; if blocked, seamlessly start on first user interaction
+  startBgm();
+  const unlockBgmOnce = (e) => {
+    if (e.target.closest('#playTrackBtn, #bgmToggleBtn')) return;
+    if (!userPausedBgm && bgAudio && bgAudio.paused) {
+      startBgm();
+    }
+    document.removeEventListener('pointerdown', unlockBgmOnce);
+    document.removeEventListener('keydown', unlockBgmOnce);
+  };
+  document.addEventListener('pointerdown', unlockBgmOnce);
+  document.addEventListener('keydown', unlockBgmOnce);
+
+  playBtn?.addEventListener('click', toggleBgm);
+  bgmPill?.addEventListener('click', toggleBgm);
 
   document.getElementById('prevTrackBtn')?.addEventListener('click', () => {
-    state.trackIdx = (state.trackIdx - 1 + TRACKS.length) % TRACKS.length;
-    updateTrackUI();
+    if (bgAudio) {
+      bgAudio.currentTime = 0;
+      if (bgAudio.paused) startBgm();
+    }
     playBeep(660, 0.03);
   });
 
   document.getElementById('nextTrackBtn')?.addEventListener('click', () => {
-    state.trackIdx = (state.trackIdx + 1) % TRACKS.length;
-    updateTrackUI();
+    volIdx = (volIdx + 1) % VOL_LEVELS.length;
+    if (bgAudio) bgAudio.volume = VOL_LEVELS[volIdx];
+    updateBgmUI();
     playBeep(760, 0.03);
   });
 

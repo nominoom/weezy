@@ -10,7 +10,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 
 <body class="theme-acid-wave">
@@ -76,6 +76,7 @@
     <div class="menubar-center" id="activeWindowTitle">/weezy/drop_04 — WEEZY_SHOP.EXE</div>
 
     <div class="menubar-right">
+      <button class="menubar-pill" id="bgmToggleBtn" title="Toggle background music">BGM: PLAY</button>
       <button class="menubar-pill" id="soundToggleBtn" title="Toggle retro UI sounds">SFX: ON</button>
       <button class="menubar-pill cart-pill" data-action="open-window" data-target="win-cart">
         BAG [<span id="menubarCartCount">0</span>]
@@ -241,11 +242,11 @@
                 <div class="vinyl-pixel">WZ</div>
               </div>
               <div class="player-info">
-                <div class="player-track" id="playerTrack">NEO_CITY_99.MP3</div>
+                <div class="player-track" id="playerTrack">WEEZY_BGM_99.MP3</div>
                 <div class="player-controls">
-                  <button class="mini-ctrl" id="prevTrackBtn" aria-label="Previous track">|&lt;</button>
-                  <button class="mini-ctrl" id="playTrackBtn" aria-label="Play or pause">&#9654;</button>
-                  <button class="mini-ctrl" id="nextTrackBtn" aria-label="Next track">&gt;|</button>
+                  <button class="mini-ctrl" id="prevTrackBtn" aria-label="Restart track" title="Restart track">|&lt;</button>
+                  <button class="mini-ctrl" id="playTrackBtn" aria-label="Play or pause" title="Play / Pause">&#9654;</button>
+                  <button class="mini-ctrl" id="nextTrackBtn" aria-label="Cycle volume" title="Cycle volume">VOL</button>
                 </div>
               </div>
             </div>
@@ -696,7 +697,8 @@
     <div class="dock-inner" id="dockItems"></div>
   </footer>
 
-  <script src="./app.js?v=5"></script>
+  <audio id="bgMusic" src="./assets/bgm.mp3" loop preload="auto"></audio>
+  <script src="./app.js?v=6"></script>
 </body>
 
 </html>
