@@ -1682,21 +1682,54 @@ body.theme-purple-grid {
    DYNAMIC POPUP MINI-WINDOWS (PRODUCT DETAIL + STACKED SYSTEM ALERTS!)
    ========================================================================== */
 
+.product-detail-window {
+  width: min(92vw, 960px) !important;
+  max-height: calc(100vh - 76px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.product-detail-window .window-body {
+  padding: 24px;
+}
+
 .product-popup-grid {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 14px;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: 26px;
+  align-items: start;
 }
 
 .popup-img-box {
-  border: 2px solid var(--ink);
+  border: var(--border-w) solid var(--ink);
   background: #f5f3eb;
   position: relative;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+}
+
+.popup-img-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--purple-deep);
+  color: var(--acid-green);
+  border: 2px solid var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  padding: 3px 8px;
+  z-index: 2;
 }
 
 .popup-img-box img {
   width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   display: block;
+  transition: transform 0.25s ease, filter 0.2s ease;
+}
+
+.popup-img-box:hover img {
+  transform: scale(1.03);
 }
 
 .popup-img-box.is-dither img {
@@ -1706,65 +1739,152 @@ body.theme-purple-grid {
 .popup-dither-btn {
   width: 100%;
   border: none;
-  border-top: 2px solid var(--ink);
+  border-top: var(--border-w) solid var(--ink);
   background: var(--cream-dark);
-  padding: 5px;
+  padding: 9px;
   font-family: var(--font-pixel);
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .popup-dither-btn:hover {
   background: var(--acid-green);
 }
 
+.popup-details-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.popup-kicker {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--purple-main);
+  margin-bottom: 6px;
+}
+
 .popup-title {
   font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.1;
-  margin: 0 0 6px;
+  font-size: 30px;
+  line-height: 1.04;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.popup-price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .popup-price-badge {
   display: inline-block;
   background: var(--acid-green);
   border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
   font-family: var(--font-pixel);
-  font-size: 13px;
-  padding: 3px 8px;
-  margin-bottom: 10px;
+  font-size: 16px;
+  padding: 5px 12px;
+}
+
+.popup-stock-pill {
+  background: var(--purple-soft);
+  border: 2px solid var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  padding: 5px 9px;
+  color: var(--purple-deep);
 }
 
 .popup-desc {
-  font-size: 11.5px;
-  line-height: 1.5;
-  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.popup-specs-box {
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+  font-size: 11px;
+}
+
+.popup-specs-box span {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  color: var(--purple-main);
+  margin-bottom: 2px;
+}
+
+.size-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
 }
 
 .size-picker-label {
   font-family: var(--font-pixel);
+  font-size: 10.5px;
+}
+
+.size-guide-link {
+  background: transparent;
+  border: none;
+  font-family: var(--font-pixel);
   font-size: 9.5px;
-  margin-bottom: 6px;
+  color: var(--purple-main);
+  text-decoration: underline;
+  padding: 0;
 }
 
 .size-picker {
   display: flex;
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
 .size-opt {
-  width: 38px;
-  height: 32px;
+  flex: 1;
+  height: 42px;
   background: #fff;
   border: 2px solid var(--ink);
   font-family: var(--font-pixel);
-  font-size: 11px;
+  font-size: 12px;
+}
+
+.size-opt:hover {
+  background: var(--purple-soft);
 }
 
 .size-opt.is-selected {
   background: var(--purple-main);
   color: var(--acid-green);
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.popup-add-btn {
+  width: 100%;
+  padding: 14px 18px !important;
+  font-size: 12.5px !important;
+}
+
+.popup-footnote {
+  margin-top: 12px;
+  font-size: 10.5px;
+  color: #4b4358;
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px dashed var(--ink);
+  padding-top: 10px;
 }
 
 /* Stacked Brutalist SYSTEM Alert Mini-Window (Reference Image 1!) */

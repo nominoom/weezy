@@ -306,50 +306,73 @@ function openProductPopup(productId) {
     return;
   }
 
-  state.popupOffset = (state.popupOffset + 28) % 140;
-  const topPos = 74 + state.popupOffset;
-  const leftPos = Math.min(window.innerWidth - 540, 340 + state.popupOffset);
+  state.popupOffset = (state.popupOffset + 24) % 96;
+  const popupWidth = Math.min(window.innerWidth * 0.92, 960);
+  const topPos = Math.max(18, Math.floor((window.innerHeight - 620) / 2) - 18 + (state.popupOffset % 48));
+  const leftPos = Math.max(16, Math.floor((window.innerWidth - popupWidth) / 2) + (state.popupOffset % 48) - 24);
 
   const win = document.createElement('section');
-  win.className = 'os-window';
+  win.className = 'os-window product-detail-window';
   win.id = `win-prod-${product.id}`;
   win.dataset.dynamic = 'true';
   win.dataset.title = `/weezy/drop_04 — ${product.file}`;
   win.style.top = `${topPos}px`;
-  win.style.left = `${Math.max(20, leftPos)}px`;
-  win.style.width = '510px';
+  win.style.left = `${leftPos}px`;
 
   win.innerHTML = `
     <div class="window-titlebar titlebar-purple">
       <div class="titlebar-left">
         <span class="win-dot-tag"></span>
-        <span class="window-title">${product.file} — INSPECT</span>
+        <span class="window-title">${product.file} — GARMENT INSPECTOR</span>
       </div>
       <div class="window-controls">
+        <button class="win-btn" data-maximize="${win.id}" aria-label="Maximize">&#9633;</button>
         <button class="win-btn win-close" data-close="${win.id}" aria-label="Close">X</button>
       </div>
     </div>
     <div class="window-body">
       <div class="product-popup-grid">
         <div class="popup-img-box" id="imgbox-${product.id}">
+          <div class="popup-img-tag">${product.tag} // DROP_04</div>
           <img src="${product.image}" alt="${product.name}" />
-          <button class="popup-dither-btn" data-toggle-dither="imgbox-${product.id}">TOGGLE 1-BIT VIEW</button>
+          <button class="popup-dither-btn" data-toggle-dither="imgbox-${product.id}">TOGGLE 1-BIT RETRO VIEW</button>
         </div>
-        <div>
+        <div class="popup-details-col">
+          <div class="popup-kicker">WEEZY // NEO_CITY ARCHIVE // ${product.category.toUpperCase()}</div>
           <h2 class="popup-title">${product.name}</h2>
-          <div class="popup-price-badge">$${product.price}.00 USD</div>
+          <div class="popup-price-row">
+            <div class="popup-price-badge">$${product.price}.00 USD</div>
+            <div class="popup-stock-pill">IN STOCK // SHIPS IN 24H</div>
+          </div>
           <p class="popup-desc">${product.desc}</p>
-          <div class="size-picker-label">SELECT SIZE:</div>
+
+          <div class="popup-specs-box">
+            <div><span>COLORWAY</span>${product.meta}</div>
+            <div><span>SILHOUETTE</span>1999 Boxy / Oversized</div>
+            <div><span>EDITION</span>Limited Drop_04 Run</div>
+            <div><span>SHIPPING</span>Free Express Over $150</div>
+          </div>
+
+          <div class="size-header-row">
+            <div class="size-picker-label">SELECT SIZE:</div>
+            <button class="size-guide-link" data-action="open-window" data-target="win-size">OPEN SIZE_GUIDE.TXT &nearr;</button>
+          </div>
           <div class="size-picker" data-size-group="${product.id}">
             <button class="size-opt" data-size="S">S</button>
             <button class="size-opt is-selected" data-size="M">M</button>
             <button class="size-opt" data-size="L">L</button>
             <button class="size-opt" data-size="XL">XL</button>
           </div>
-          <button class="brutal-btn btn-dark" data-add-cart="${product.id}" style="width: 100%;">
-            <span>ADD TO BAG</span>
+
+          <button class="brutal-btn btn-dark popup-add-btn" data-add-cart="${product.id}">
+            <span>ADD TO BAG — $${product.price}.00</span>
             <span class="btn-arrow">&rarr;</span>
           </button>
+
+          <div class="popup-footnote">
+            <span>DESIGNED BY 3 FRIENDS // WEEZY</span>
+            <span>FILE: ${product.file}</span>
+          </div>
         </div>
       </div>
     </div>
