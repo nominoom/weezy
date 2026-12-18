@@ -2,6 +2,8 @@
    VEXEL_99 // RETRO OS WINDOW MANAGER, STOREFRONT & INTERACTIVE WIDGETS
    ========================================================================== */
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+
 const PRODUCTS = [
   {
     id: 'hoodie',
@@ -920,20 +922,66 @@ function init() {
     playBeep(760, 0.03);
   });
 
-  // Coming Soon Email Signup Form -> triggers stacked SYSTEM confirmation mini-window
+  // Coming Soon Email Signup Form -> submits to Formspree & triggers stacked SYSTEM mini-window
   const csForm = document.getElementById('comingSoonForm');
   const csEmail = document.getElementById('comingSoonEmail');
-  csForm?.addEventListener('submit', (e) => {
+  const csBtn = csForm?.querySelector('button[type="submit"]');
+  csForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = csEmail?.value?.trim();
     if (!email) return;
-    csEmail.value = '';
-    spawnSystemPopup({
-      title: 'SYSTEM // YOU ARE ON THE LIST',
-      message: `${email.toUpperCase()} HAS BEEN REGISTERED! WE WILL HIT YOU UP THE SECOND WEEZY DROPS.`,
-      primaryLabel: 'LETS GO',
-      secondaryLabel: null
-    });
+
+    if (FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
+      spawnSystemPopup({
+        title: 'SYSTEM // FORMSPREE NOT LINKED',
+        message: 'PASTE YOUR FORMSPREE FORM URL INTO FORMSPREE_ENDPOINT AT LINE 5 OF APP.JS TO START SAVING EMAILS.',
+        primaryLabel: 'GOT IT',
+        secondaryLabel: null
+      });
+      return;
+    }
+
+    const prevBtnHtml = csBtn ? csBtn.innerHTML : '';
+    if (csBtn) {
+      csBtn.disabled = true;
+      csBtn.innerHTML = '<span>SENDING...</span>';
+    }
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          email,
+          source: 'WEEZY Coming Soon Page'
+        })
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      csEmail.value = '';
+      spawnSystemPopup({
+        title: 'SYSTEM // YOU ARE ON THE LIST',
+        message: `${email.toUpperCase()} HAS BEEN REGISTERED! WE WILL HIT YOU UP THE SECOND WEEZY DROPS.`,
+        primaryLabel: 'LETS GO',
+        secondaryLabel: null
+      });
+    } catch (err) {
+      spawnSystemPopup({
+        title: 'SYSTEM // ERROR',
+        message: 'COULD NOT SUBMIT YOUR EMAIL RIGHT NOW. PLEASE CHECK YOUR CONNECTION AND TRY AGAIN.',
+        primaryLabel: 'OK',
+        secondaryLabel: null
+      });
+    } finally {
+      if (csBtn) {
+        csBtn.disabled = false;
+        csBtn.innerHTML = prevBtnHtml;
+      }
+    }
   });
 
   // Retro #drop-04 Community Chat
