@@ -50,9 +50,9 @@ const PRODUCTS = [
 ];
 
 const TRACKS = [
-  { title: 'NEO_CITY_99.MP3', notes: [220, 277.18, 329.63, 440, 329.63, 277.18] },
-  { title: 'CYBER_BLUE_FM.WAV', notes: [196, 246.94, 293.66, 392, 293.66, 246.94] },
-  { title: 'WEEZY_SKYLINE.MID', notes: [261.63, 329.63, 392, 523.25, 392, 329.63] }
+  { title: '1/3 NEO_CITY_LOUNGE', src: './assets/bgm.mp3' },
+  { title: '2/3 HYPER_WAVE_99', src: './assets/bgm2.mp3' },
+  { title: '3/3 BREAKCORE_CITY', src: './assets/bgm3.mp3' }
 ];
 
 const state = {
@@ -779,7 +779,7 @@ function init() {
   }
   document.getElementById('soundToggleBtn')?.addEventListener('click', toggleSound);
 
-  // Background Music Player (./assets/bgm.mp3)
+  // Background Music Playlist Player (3 MP3 Tracks)
   const bgAudio = document.getElementById('bgMusic');
   const playBtn = document.getElementById('playTrackBtn');
   const bgmPill = document.getElementById('bgmToggleBtn');
@@ -787,20 +787,21 @@ function init() {
   const volMeter = document.getElementById('volMeter');
   const cpuMeter = document.getElementById('cpuMeter');
 
-  const VOL_LEVELS = [0.45, 0.75, 1.0, 0.2];
-  let volIdx = 0;
   let userPausedBgm = false;
   let meterTimer = null;
 
   if (bgAudio) {
-    bgAudio.volume = VOL_LEVELS[volIdx];
-    bgAudio.loop = true;
+    bgAudio.volume = 0.5;
+    bgAudio.src = TRACKS[state.trackIdx].src;
   }
 
   function updateBgmUI() {
     const playing = Boolean(bgAudio && !bgAudio.paused);
     state.isPlaying = playing;
-    if (trackLabel) trackLabel.textContent = playing ? 'WEEZY_BGM_99.MP3' : 'PAUSED // BGM_99';
+    const current = TRACKS[state.trackIdx];
+    if (trackLabel) {
+      trackLabel.textContent = playing ? current.title : `PAUSED // ${current.title}`;
+    }
     if (playBtn) {
       playBtn.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
       playBtn.classList.toggle('is-playing', playing);
@@ -828,9 +829,22 @@ function init() {
     bgAudio.play().then(() => {
       updateBgmUI();
     }).catch(() => {
-      // Browser blocked autoplay until user gesture
       updateBgmUI();
     });
+  }
+
+  function loadTrack(index, autoPlay = true) {
+    state.trackIdx = (index + TRACKS.length) % TRACKS.length;
+    if (bgAudio) {
+      bgAudio.src = TRACKS[state.trackIdx].src;
+      bgAudio.currentTime = 0;
+      if (autoPlay) {
+        userPausedBgm = false;
+        startBgm();
+      } else {
+        updateBgmUI();
+      }
+    }
   }
 
   function toggleBgm() {
@@ -844,6 +858,11 @@ function init() {
       updateBgmUI();
     }
   }
+
+  // Auto-advance to the next song in the playlist when a track ends
+  bgAudio?.addEventListener('ended', () => {
+    loadTrack(state.trackIdx + 1, true);
+  });
 
   // Try autoplay on load; if blocked, seamlessly start on first user interaction
   startBgm();
@@ -862,17 +881,12 @@ function init() {
   bgmPill?.addEventListener('click', toggleBgm);
 
   document.getElementById('prevTrackBtn')?.addEventListener('click', () => {
-    if (bgAudio) {
-      bgAudio.currentTime = 0;
-      if (bgAudio.paused) startBgm();
-    }
+    loadTrack(state.trackIdx - 1, true);
     playBeep(660, 0.03);
   });
 
   document.getElementById('nextTrackBtn')?.addEventListener('click', () => {
-    volIdx = (volIdx + 1) % VOL_LEVELS.length;
-    if (bgAudio) bgAudio.volume = VOL_LEVELS[volIdx];
-    updateBgmUI();
+    loadTrack(state.trackIdx + 1, true);
     playBeep(760, 0.03);
   });
 
