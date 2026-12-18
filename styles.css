@@ -153,6 +153,48 @@ body.theme-purple-grid {
   box-shadow: 2px 2px 0 var(--ink);
 }
 
+.brand-logo-img {
+  height: 18px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.55));
+}
+
+.widget-logo-stage {
+  display: grid;
+  place-items: center;
+  height: 58px;
+  margin-bottom: 6px;
+  perspective: 520px;
+}
+
+.widget-spinning-logo {
+  width: 118px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  animation: y2kLogoSpin 5.5s linear infinite;
+  filter: drop-shadow(0 4px 8px rgba(56, 189, 248, 0.45));
+  will-change: transform;
+}
+
+@keyframes y2kLogoSpin {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.player-logo-thumb {
+  width: 30px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .brand-pixel-icon {
   display: inline-grid;
   place-items: center;
