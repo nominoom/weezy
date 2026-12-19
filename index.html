@@ -11,7 +11,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Silkscreen:wght@400;700&family=VT323&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=15" />
+  <link rel="stylesheet" href="./styles.css?v=17" />
 </head>
 
 <body class="theme-acid-wave">
@@ -203,6 +203,10 @@
                       rel="noopener noreferrer">
                       <span>FACEBOOK</span>
                     </a>
+                    <a class="brutal-btn btn-light cs-social-btn" href="https://discord.gg/c3s7wQcXJr" target="_blank"
+                      rel="noopener noreferrer">
+                      <span>DISCORD</span>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -237,21 +241,24 @@
                   </p>
 
                   <div class="founders-trio">
-                    <div class="founder-card">
+                    <button type="button" class="founder-card founder-clickable" data-open-founder="seth">
                       <div class="founder-badge">01 // CO-FOUNDER</div>
                       <div class="founder-name">SETH</div>
                       <div class="founder-role">Co-Founder // WEEZY</div>
-                    </div>
-                    <div class="founder-card">
+                      <div class="founder-hint">VIEW PROFILE &nearr;</div>
+                    </button>
+                    <button type="button" class="founder-card founder-clickable" data-open-founder="gabe">
                       <div class="founder-badge">02 // CO-FOUNDER</div>
                       <div class="founder-name">GABE</div>
                       <div class="founder-role">Co-Founder // WEEZY</div>
-                    </div>
-                    <div class="founder-card">
+                      <div class="founder-hint">VIEW PROFILE &nearr;</div>
+                    </button>
+                    <button type="button" class="founder-card founder-clickable" data-open-founder="azrael">
                       <div class="founder-badge">03 // CO-FOUNDER</div>
                       <div class="founder-name">AZRAEL</div>
                       <div class="founder-role">Co-Founder // WEEZY</div>
-                    </div>
+                      <div class="founder-hint">VIEW PROFILE &nearr;</div>
+                    </button>
                   </div>
                 </div>
 
@@ -340,21 +347,21 @@
           never left, and we are here to prove it!
         </p>
         <div class="founders-trio compact-trio">
-          <div class="founder-card">
+          <button type="button" class="founder-card founder-clickable" data-open-founder="seth">
             <div class="founder-badge">01</div>
             <div class="founder-name">SETH</div>
             <div class="founder-role">Co-Founder</div>
-          </div>
-          <div class="founder-card">
+          </button>
+          <button type="button" class="founder-card founder-clickable" data-open-founder="gabe">
             <div class="founder-badge">02</div>
             <div class="founder-name">GABE</div>
             <div class="founder-role">Co-Founder</div>
-          </div>
-          <div class="founder-card">
+          </button>
+          <button type="button" class="founder-card founder-clickable" data-open-founder="azrael">
             <div class="founder-badge">03</div>
             <div class="founder-name">AZRAEL</div>
             <div class="founder-role">Co-Founder</div>
-          </div>
+          </button>
         </div>
         <div class="about-globe-row">
           <svg viewBox="0 0 64 64" width="50" height="50" fill="none" aria-hidden="true">
@@ -385,7 +392,7 @@
   </footer>
 
   <audio id="bgMusic" src="./assets/bgm.mp3" preload="auto"></audio>
-  <script src="./app.js?v=16"></script>
+  <script src="./app.js?v=17"></script>
 </body>
 
 </html>

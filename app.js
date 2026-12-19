@@ -4,6 +4,42 @@
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xaejdooe';
 
+const FOUNDERS = {
+  seth: {
+    id: 'seth',
+    file: 'SETH.USR',
+    initials: 'S',
+    name: 'SETH',
+    role: '01 // CO-FOUNDER',
+    status: 'ONLINE // WEEZY_HQ',
+    bio: 'One-third of the late-night Discord call that started WEEZY. Obsessed with bringing back authentic 2000s silhouettes, loud graphics, and pieces anyone can actually afford.',
+    era: 'Early 2000s / Y2K',
+    vibe: 'Baggy Fits & Retro Tech'
+  },
+  gabe: {
+    id: 'gabe',
+    file: 'GABE.USR',
+    initials: 'G',
+    name: 'GABE',
+    role: '02 // CO-FOUNDER',
+    status: 'ONLINE // WEEZY_HQ',
+    bio: 'Co-founder of WEEZY and day-one visionary from the Discord call. Focused on quality you can feel, clean cuts, and keeping the 2000s culture alive for a new generation.',
+    era: 'Y2K Streetwear',
+    vibe: 'Heavyweight & Graphic'
+  },
+  azrael: {
+    id: 'azrael',
+    file: 'AZRAEL.USR',
+    initials: 'A',
+    name: 'AZRAEL',
+    role: '03 // CO-FOUNDER',
+    status: 'ONLINE // WEEZY_HQ',
+    bio: 'Co-founder of WEEZY and architect of the nostalgic Y2K aesthetic. Turning late-night ideas, retro UI dreams, and 2000s energy into real-world pieces.',
+    era: 'Neo City 2000s',
+    vibe: 'Cyber Nostalgia'
+  }
+};
+
 const PRODUCTS = [
   {
     id: 'hoodie',
@@ -386,6 +422,63 @@ function openProductPopup(productId) {
   playBeep(880, 0.05);
 }
 
+function openFounderPopup(founderId) {
+  const founder = FOUNDERS[founderId];
+  if (!founder) return;
+
+  const existing = document.getElementById(`win-founder-${founder.id}`);
+  if (existing) {
+    focusWindow(existing);
+    playBeep(820, 0.04);
+    return;
+  }
+
+  state.popupOffset = (state.popupOffset + 26) % 104;
+  const topPos = Math.max(48, Math.floor((window.innerHeight - 360) / 2) - 24 + (state.popupOffset % 52));
+  const leftPos = Math.max(16, Math.floor((window.innerWidth - 440) / 2) + (state.popupOffset % 52) - 26);
+
+  const win = document.createElement('section');
+  win.className = 'os-window founder-popup-window';
+  win.id = `win-founder-${founder.id}`;
+  win.dataset.dynamic = 'true';
+  win.dataset.title = `/weezy/founders — ${founder.file}`;
+  win.style.top = `${topPos}px`;
+  win.style.left = `${leftPos}px`;
+
+  win.innerHTML = `
+    <div class="window-titlebar titlebar-purple">
+      <div class="titlebar-left">
+        <span class="win-dot-tag"></span>
+        <span class="window-title">${founder.file} — FOUNDER CARD</span>
+      </div>
+      <div class="window-controls">
+        <button class="win-btn win-close" data-close="${win.id}" aria-label="Close">X</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="founder-popup-top">
+        <div class="founder-avatar-box">${founder.initials}</div>
+        <div>
+          <h3 class="founder-popup-name">${founder.name}</h3>
+          <div class="founder-popup-role">${founder.role}</div>
+          <div class="founder-status-pill">&#9679; ${founder.status}</div>
+        </div>
+      </div>
+      <p class="founder-popup-bio">${founder.bio}</p>
+      <div class="founder-stats-grid">
+        <div class="founder-stat-box"><span>FAV ERA</span>${founder.era}</div>
+        <div class="founder-stat-box"><span>SIGNATURE VIBE</span>${founder.vibe}</div>
+      </div>
+      <button class="brutal-btn btn-dark btn-xs" data-close="${win.id}" style="width:100%;">CLOSE CARD</button>
+    </div>
+  `;
+
+  document.getElementById('dynamicWindowsLayer').appendChild(win);
+  makeDraggable(win);
+  focusWindow(win);
+  playBeep(860, 0.05);
+}
+
 function spawnSystemPopup({ title = 'SYSTEM', message, primaryLabel = 'YES', secondaryLabel = 'NO', onPrimary, showInput = false, inputPlaceholder = 'you@domain.99' }) {
   const id = `win-sys-${Date.now()}`;
   const win = document.createElement('section');
@@ -619,6 +712,13 @@ function init() {
     const prodCard = e.target.closest('[data-open-product]');
     if (prodCard) {
       openProductPopup(prodCard.dataset.openProduct);
+      return;
+    }
+
+    // 5.5 Founder card click -> open founder profile mini-window
+    const founderCard = e.target.closest('[data-open-founder]');
+    if (founderCard) {
+      openFounderPopup(founderCard.dataset.openFounder);
       return;
     }
 
